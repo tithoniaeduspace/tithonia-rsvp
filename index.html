@@ -456,7 +456,7 @@
         </div>
     </div>
 
-    <!-- Follow Up WhatsApp Composer Page / View -->
+    <!-- Follow Up WhatsApp Composer Page / View (Dengan Pengurus Templat Boleh Edit & Simpan) -->
     <div id="followUpPageModal" class="fixed inset-0 bg-cream-ivory z-[95] hidden overflow-y-auto">
         <div class="max-w-2xl mx-auto px-4 py-8 sm:py-12 space-y-6">
             <div class="flex items-center justify-between bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-gold-200 shadow-gold-card">
@@ -488,25 +488,49 @@
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Pilih Templat Ayat Susulan:</label>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="applyFollowUpTemplate('pengesahan')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gold-100 hover:bg-gold-200 text-gold-900 border border-gold-300 cursor-pointer">
-                            1. Pengesahan Akhir Kehadiran
-                        </button>
-                        <button type="button" onclick="applyFollowUpTemplate('peringatan')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 cursor-pointer">
-                            2. Peringatan Majlis Dah Dekat
-                        </button>
-                        <button type="button" onclick="applyFollowUpTemplate('belum_sah')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 cursor-pointer">
-                            3. Tanya Jadi Hadir / Tidak
+                <!-- Pilihan Templat & Pengurusan Simpan / Tambah Templat -->
+                <div class="space-y-3 p-4 rounded-2xl bg-gray-50/80 border border-gold-200/80">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                            Pilih Templat Ayat Susulan:
+                        </label>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="addNewFollowUpTemplate()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-gold-50 text-gold-900 border border-gold-300 cursor-pointer flex items-center gap-1">
+                                <i class="fa-solid fa-plus text-[10px]"></i> Templat Baru
+                            </button>
+                            <button type="button" onclick="resetFollowUpTemplates()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 cursor-pointer flex items-center gap-1" title="Pulihkan templat asal">
+                                <i class="fa-solid fa-rotate-left text-[10px]"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="fuTemplateButtonsList" class="flex flex-wrap gap-2"></div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-gold-200/60">
+                        <div class="flex items-center gap-2 flex-1">
+                            <span class="text-[11px] font-bold text-gray-600 whitespace-nowrap">Nama Templat:</span>
+                            <input type="text" id="fuTemplateTitleInput" class="flex-1 px-2.5 py-1 rounded-lg border border-gold-300 bg-white text-xs font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-gold-400">
+                        </div>
+                        <button type="button" onclick="saveCurrentTemplate()" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold gold-gradient-bg gold-gradient-bg-hover text-white shadow-2xs cursor-pointer flex items-center justify-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Simpan Perubahan Templat</span>
                         </button>
                     </div>
+                    <p class="text-[10px] text-gray-500">
+                        Tag automatik tersedia: <code class="bg-white px-1 py-0.5 rounded border border-gold-200">{nama}</code>,
+                        <code class="bg-white px-1 py-0.5 rounded border border-gold-200">{pax}</code>,
+                        <code class="bg-white px-1 py-0.5 rounded border border-gold-200">{status}</code>,
+                        <code class="bg-white px-1 py-0.5 rounded border border-gold-200">{majlis}</code>,
+                        <code class="bg-white px-1 py-0.5 rounded border border-gold-200">{tarikh}</code>,
+                        <code class="bg-white px-1 py-0.5 rounded border border-gold-200">{tempat}</code>,
+                        <code class="bg-white px-1 py-0.5 rounded border border-gold-200">{jenama}</code>
+                    </p>
                 </div>
 
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <label for="fuMessageDraft" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
-                            Draf Ayat WhatsApp (Boleh Disunting)
+                            Draf Ayat WhatsApp (Edit &amp; Simpan Sekali Sahaja)
                         </label>
                         <button type="button" onclick="copyFollowUpDraft()" class="text-[11px] font-bold text-gold-700 hover:text-gold-900 flex items-center gap-1 cursor-pointer">
                             <i class="fa-regular fa-copy"></i> Salin Ayat
@@ -775,10 +799,28 @@
                             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gold-600">
                                 <i class="fa-solid fa-user"></i>
                             </span>
-                            <input type="text" id="namaInput" list="guestNamesList" autocomplete="off" required placeholder="Taip atau pilih nama anda..." class="w-full pl-10 pr-4 py-3.5 bg-gray-50/50 border border-gold-300 text-gray-800 text-sm rounded-xl focus:ring-2 focus:ring-gold-400 focus:border-gold-500 block shadow-sm font-medium">
+                            <input type="text" id="namaInput" list="guestNamesList" autocomplete="off" oninput="checkDuplicateGuestName()" required placeholder="Taip atau pilih nama anda untuk semak rekod..." class="w-full pl-10 pr-4 py-3.5 bg-gray-50/50 border border-gold-300 text-gray-800 text-sm rounded-xl focus:ring-2 focus:ring-gold-400 focus:border-gold-500 block shadow-sm font-medium">
                             <datalist id="guestNamesList"></datalist>
                         </div>
-                        <p class="text-[11px] text-gray-400 mt-1">Cadangan nama akan dipaparkan secara automatik semasa anda menaip.</p>
+
+                        <!-- Notis Semakan Nama Sedia Ada di Bahagian Depan (Tanpa Akses Admin) -->
+                        <div id="duplicateNameNotice" class="hidden mt-2.5 p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-2">
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-circle-info text-amber-600 text-sm mt-0.5 shrink-0"></i>
+                                <div class="flex-1">
+                                    <p class="font-extrabold text-amber-950">Nama ini sudah ada dalam rekod jemputan!</p>
+                                    <p id="duplicateGuestSummary" class="text-[11px] text-amber-900 mt-0.5"></p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-amber-200/80">
+                                <span class="text-[11px] text-amber-800">Jika anda hantar borang, rekod sedia ada akan <strong>dikemaskini</strong> (tidak bertindih).</span>
+                                <button type="button" onclick="fillExistingGuestToForm()" class="px-3 py-1 rounded-lg bg-amber-200/80 hover:bg-amber-300 text-amber-950 font-bold text-[11px] cursor-pointer shrink-0">
+                                    <i class="fa-solid fa-rotate mr-1"></i> Muat Rekod Sedia Ada
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-gray-400 mt-1">Sistem akan menyemak secara automatik sama ada nama sudah pernah direkodkan bagi mengelakkan bertindih.</p>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
@@ -1010,6 +1052,27 @@
         let isEditingAturCara = false;
         let isEditingVendor = false;
         let currentFollowUpGuest = null;
+        let activeFollowUpTemplateId = null;
+
+        const defaultFollowUpTemplates = [
+            {
+                id: "tpl_pengesahan",
+                title: "1. Pengesahan Akhir Kehadiran",
+                body: "Assalamualaikum & Salam Sejahtera *{nama}*,\n\nKami daripada pihak *{jenama}* ingin membuat pengesahan akhir kehadiran tuan/puan ke *{majlis}* kami:\n\n📅 *Tarikh:* {tarikh}\n📍 *Tempat:* {tempat}\n👥 *Rekod Semasa:* {status} ({pax} Pax)\n\nMohon maklumkan kepada kami sekiranya tuan/puan jadi hadir atau terdapat sebarang perubahan jumlah pax bagi memudahkan urusan penyediaan tempat duduk & jamuan.\n\nTerima kasih! ✨"
+            },
+            {
+                id: "tpl_peringatan",
+                title: "2. Peringatan Majlis Dah Dekat",
+                body: "Assalamualaikum *{nama}*,\n\nHanya tinggal beberapa hari sahaja lagi menjelang *{majlis}* di *{tempat}* pada *{tarikh}*.\n\nKami amat berbesar hati menantikan kehadiran tuan/puan ({pax} Pax) bagi memeriahkan lagi majlis kami. Jumpa di sana! 🌸"
+            },
+            {
+                id: "tpl_jadi_hadir",
+                title: "3. Tanya Jadi Hadir / Tidak",
+                body: "Assalamualaikum & Salam Sejahtera *{nama}*,\n\nMerujuk kepada jemputan ke *{majlis}* di *{tempat}* pada *{tarikh}*, kami ingin bertanya sekiranya tuan/puan berkelapangan untuk hadir?\n\nBoleh balas mesej ini dengan menyatakan *HADIR (jumlah pax)* atau *TIDAK HADIR* untuk rekod susunan meja kami. Terima kasih! 🙏"
+            }
+        ];
+
+        let followUpTemplates = JSON.parse(localStorage.getItem("tithonia_followup_templates_v1")) || JSON.parse(JSON.stringify(defaultFollowUpTemplates));
 
         let aturCaraList = JSON.parse(localStorage.getItem("tithonia_aturcara_v1")) || [
             { masa: "11:00 PG", aktiviti: "Ketibaan Tetamu & Jamuan Makan Bermula" },
@@ -1127,6 +1190,7 @@
                     localStorage.setItem("tithonia_rsvp_guests_v2", JSON.stringify(guestsData));
                     updateStatistics();
                     populateDatalist();
+                    checkDuplicateGuestName();
                     renderAdminTable();
                     if (showNotification) {
                         showToast("Google Sheets Disegerak", `${guestsData.length} rekod tetamu dimuatkan dari pangkalan data.`);
@@ -1391,12 +1455,13 @@
         }
 
         // ==========================================
-        // PENGIRAAN KAPASITI & DATALIST
+        // PENGIRAAN KAPASITI, DATALIST & SEMAKAN NAMA
         // ==========================================
         function saveAndRefreshAll() {
             localStorage.setItem("tithonia_rsvp_guests_v2", JSON.stringify(guestsData));
             updateStatistics();
             populateDatalist();
+            checkDuplicateGuestName();
             renderAdminTable();
         }
 
@@ -1433,6 +1498,47 @@
         function populateDatalist() {
             const datalist = document.getElementById("guestNamesList");
             datalist.innerHTML = guestsData.map(g => `<option value="${g.nama}">`).join("");
+        }
+
+        function findExistingGuestByName(rawName) {
+            const clean = String(rawName || "").trim().toLowerCase();
+            if (!clean) return null;
+            return guestsData.find(g => String(g.nama || "").trim().toLowerCase() === clean) || null;
+        }
+
+        function checkDuplicateGuestName() {
+            const inputVal = document.getElementById("namaInput")?.value || "";
+            const noticeEl = document.getElementById("duplicateNameNotice");
+            const summaryEl = document.getElementById("duplicateGuestSummary");
+            if (!noticeEl || !summaryEl) return;
+
+            const matched = findExistingGuestByName(inputVal);
+            if (matched) {
+                const phoneText = matched.telefon ? ` • WhatsApp: ${formatPhoneDisplay(matched.telefon)}` : "";
+                summaryEl.textContent = `Rekod semasa untuk "${matched.nama}": Status ${matched.status} (${matched.pax} Pax) • ${matched.kategori || 'KAD DIGITAL'}${phoneText}.`;
+                noticeEl.classList.remove("hidden");
+            } else {
+                noticeEl.classList.add("hidden");
+            }
+        }
+
+        function fillExistingGuestToForm() {
+            const inputVal = document.getElementById("namaInput")?.value || "";
+            const matched = findExistingGuestByName(inputVal);
+            if (!matched) return;
+
+            document.getElementById("statusKehadiran").value = matched.status || "Hadir";
+            handleStatusChange();
+            if (matched.status === "Hadir" && matched.pax >= 1 && matched.pax <= 10) {
+                document.getElementById("jumlahPax").value = String(matched.pax);
+            }
+            if (matched.kategori) {
+                document.getElementById("kategoriTetamu").value = matched.kategori;
+            }
+            if (matched.telefon) {
+                document.getElementById("noTelefon").value = matched.telefon;
+            }
+            showToast("Rekod Dimuatkan", `Maklumat sedia ada untuk ${matched.nama} telah diisikan pada borang.`);
         }
 
         // ==========================================
@@ -1476,7 +1582,7 @@
                     telefon: telefon || guestsData[existingIndex].telefon
                 };
                 guestsData[existingIndex] = targetGuest;
-                showToast("Rekod Dikemaskini!", `Terima kasih ${nama}. Status pengesahan anda telah dikemaskini.`);
+                showToast("Rekod Dikemaskini!", `Nama ${nama} sudah ada — rekod berjaya dikemaskini tanpa bertindih.`);
             } else {
                 targetGuest = {
                     id: Date.now(),
@@ -1694,8 +1800,110 @@
         }
 
         // ==========================================
-        // HALAMAN DRAF FOLLOW UP WHATSAPP
+        // HALAMAN DRAF FOLLOW UP WHATSAPP & PENGURUS TEMPLAT
         // ==========================================
+        function persistFollowUpTemplates() {
+            localStorage.setItem("tithonia_followup_templates_v1", JSON.stringify(followUpTemplates));
+        }
+
+        function renderFollowUpTemplateButtons() {
+            const listEl = document.getElementById("fuTemplateButtonsList");
+            if (!listEl) return;
+
+            listEl.innerHTML = followUpTemplates.map(tpl => {
+                const isSelected = tpl.id === activeFollowUpTemplateId;
+                const btnClasses = isSelected
+                    ? "gold-gradient-bg text-white border border-gold-500 shadow-2xs"
+                    : "bg-white hover:bg-gold-50 text-gold-900 border border-gold-300";
+
+                return `
+                    <button type="button" onclick="selectFollowUpTemplate('${tpl.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${btnClasses}">
+                        ${tpl.title}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function formatTemplateWithGuest(rawBody, guest) {
+            const nama = guest?.nama || "TETAMU";
+            const pax = guest?.pax || 2;
+            const status = guest?.status || "Hadir";
+
+            return String(rawBody || "")
+                .replace(/\{nama\}/gi, nama)
+                .replace(/\{pax\}/gi, String(pax))
+                .replace(/\{status\}/gi, status)
+                .replace(/\{majlis\}/gi, eventConfig.eventTitle || "")
+                .replace(/\{tarikh\}/gi, eventConfig.eventDateText || "")
+                .replace(/\{tempat\}/gi, eventConfig.eventVenueText || "")
+                .replace(/\{jenama\}/gi, eventConfig.brandName || "");
+        }
+
+        function selectFollowUpTemplate(templateId) {
+            const tpl = followUpTemplates.find(t => t.id === templateId) || followUpTemplates[0];
+            if (!tpl) return;
+
+            activeFollowUpTemplateId = tpl.id;
+            document.getElementById("fuTemplateTitleInput").value = tpl.title;
+            document.getElementById("fuMessageDraft").value = formatTemplateWithGuest(tpl.body, currentFollowUpGuest);
+            renderFollowUpTemplateButtons();
+        }
+
+        function saveCurrentTemplate() {
+            const tpl = followUpTemplates.find(t => t.id === activeFollowUpTemplateId);
+            if (!tpl) return;
+
+            const newTitle = document.getElementById("fuTemplateTitleInput").value.trim() || tpl.title;
+            let draftText = document.getElementById("fuMessageDraft").value;
+
+            // Gantikan semula nilai tetamu semasa kepada tag supaya templat kekal dinamik untuk tetamu lain
+            if (currentFollowUpGuest) {
+                const escapeRegExp = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                if (currentFollowUpGuest.nama) {
+                    draftText = draftText.replace(new RegExp(escapeRegExp(currentFollowUpGuest.nama), "g"), "{nama}");
+                }
+                if (eventConfig.eventTitle) {
+                    draftText = draftText.replace(new RegExp(escapeRegExp(eventConfig.eventTitle), "g"), "{majlis}");
+                }
+                if (eventConfig.eventDateText) {
+                    draftText = draftText.replace(new RegExp(escapeRegExp(eventConfig.eventDateText), "g"), "{tarikh}");
+                }
+                if (eventConfig.eventVenueText) {
+                    draftText = draftText.replace(new RegExp(escapeRegExp(eventConfig.eventVenueText), "g"), "{tempat}");
+                }
+                if (eventConfig.brandName) {
+                    draftText = draftText.replace(new RegExp(escapeRegExp(eventConfig.brandName), "g"), "{jenama}");
+                }
+            }
+
+            tpl.title = newTitle;
+            tpl.body = draftText;
+            persistFollowUpTemplates();
+            renderFollowUpTemplateButtons();
+            document.getElementById("fuMessageDraft").value = formatTemplateWithGuest(tpl.body, currentFollowUpGuest);
+            showToast("Templat Disimpan", `"${tpl.title}" telah disimpan untuk kegunaan seterusnya.`);
+        }
+
+        function addNewFollowUpTemplate() {
+            const newId = "tpl_" + Date.now();
+            const newTpl = {
+                id: newId,
+                title: `${followUpTemplates.length + 1}. Templat Baharu`,
+                body: "Assalamualaikum *{nama}*,\n\nKami daripada *{jenama}* ingin menyemak status kehadiran anda ({pax} Pax) ke *{majlis}* pada *{tarikh}* di *{tempat}*.\n\nTerima kasih!"
+            };
+            followUpTemplates.push(newTpl);
+            persistFollowUpTemplates();
+            selectFollowUpTemplate(newId);
+            showToast("Templat Baharu Ditambah", "Anda boleh edit tajuk, ayat, dan tekan Simpan Perubahan Templat.");
+        }
+
+        function resetFollowUpTemplates() {
+            followUpTemplates = JSON.parse(JSON.stringify(defaultFollowUpTemplates));
+            persistFollowUpTemplates();
+            selectFollowUpTemplate(followUpTemplates[0]?.id);
+            showToast("Templat Direset", "Semua templat Follow Up telah dipulihkan kepada asal.");
+        }
+
         function openFollowUpPage(id) {
             const guest = guestsData.find(g => g.id === id);
             if (!guest) return;
@@ -1705,34 +1913,17 @@
             document.getElementById("fuGuestMeta").textContent = `Status Semasa: ${guest.status} (${guest.pax} Pax) • Medium: ${guest.kategori || 'KAD DIGITAL'}`;
             document.getElementById("fuGuestPhone").value = formatPhoneDisplay(guest.telefon) || "+60";
 
-            applyFollowUpTemplate("pengesahan");
+            const targetTplId = activeFollowUpTemplateId && followUpTemplates.some(t => t.id === activeFollowUpTemplateId)
+                ? activeFollowUpTemplateId
+                : followUpTemplates[0]?.id;
+
+            selectFollowUpTemplate(targetTplId);
             document.getElementById("followUpPageModal").classList.remove("hidden");
         }
 
         function closeFollowUpPage() {
             document.getElementById("followUpPageModal").classList.add("hidden");
             currentFollowUpGuest = null;
-        }
-
-        function applyFollowUpTemplate(type) {
-            if (!currentFollowUpGuest) return;
-            const nama = currentFollowUpGuest.nama;
-            const pax = currentFollowUpGuest.pax || 2;
-            const brand = eventConfig.brandName;
-            const title = eventConfig.eventTitle;
-            const dateStr = eventConfig.eventDateText;
-            const venueStr = eventConfig.eventVenueText;
-            let text = "";
-
-            if (type === "pengesahan") {
-                text = `Assalamualaikum & Salam Sejahtera *${nama}*,\n\nKami daripada pihak *${brand}* ingin membuat pengesahan akhir kehadiran tuan/puan ke *${title}* kami:\n\n📅 *Tarikh:* ${dateStr}\n📍 *Tempat:* ${venueStr}\n👥 *Rekod Semasa:* ${currentFollowUpGuest.status} (${pax} Pax)\n\nMohon maklumkan kepada kami sekiranya tuan/puan jadi hadir atau terdapat sebarang perubahan jumlah pax bagi memudahkan urusan penyediaan tempat duduk & jamuan.\n\nTerima kasih! ✨`;
-            } else if (type === "peringatan") {
-                text = `Assalamualaikum *${nama}*,\n\nHanya tinggal beberapa hari sahaja lagi menjelang *${title}* di *${venueStr}* pada *${dateStr}*.\n\nKami amat berbesar hati menantikan kehadiran tuan/puan (${pax} Pax) bagi memeriahkan lagi majlis kami. Jumpa di sana! 🌸`;
-            } else {
-                text = `Assalamualaikum & Salam Sejahtera *${nama}*,\n\nMerujuk kepada jemputan ke *${title}* di *${venueStr}* pada *${dateStr}*, kami ingin bertanya sekiranya tuan/puan berkelapangan untuk hadir?\n\nBoleh balas mesej ini dengan menyatakan *HADIR (jumlah pax)* atau *TIDAK HADIR* untuk rekod susunan meja kami. Terima kasih! 🙏`;
-            }
-
-            document.getElementById("fuMessageDraft").value = text;
         }
 
         function copyFollowUpDraft() {
