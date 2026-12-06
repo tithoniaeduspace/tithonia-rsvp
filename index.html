@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="ms" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageDocTitle">Borang Jemputan Majlis Eksklusif | Tithonia Event</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PapaParse for parsing CSV directly -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#FAF8F0',
+                            100: '#F5EFD7',
+                            200: '#E8D9A8',
+                            300: '#DAC278',
+                            400: '#CEAC4A',
+                            500: '#B8922A',
+                            600: '#96741F',
+                            700: '#735716',
+                            800: '#513D0E',
+                            900: '#302306',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 25px -5px rgba(184, 146, 42, 0.35)',
+                        'gold-card': '0 10px 30px -5px rgba(184, 146, 42, 0.12), 0 0 10px 0 rgba(0,0,0,0.02)',
+                        'black-gold': '0 14px 35px -5px rgba(0, 0, 0, 0.45), 0 0 15px 0 rgba(218, 194, 120, 0.25)',
+                        'peach-card': '0 10px 30px -5px rgba(235, 168, 130, 0.22), 0 0 12px 0 rgba(245, 200, 175, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-title {
+            color: #b88d22;
+            background: linear-gradient(135deg, #a1781b 0%, #d8b248 50%, #88620e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-title-bright {
+            color: #ebd48e;
+            background: linear-gradient(135deg, #f7e7b4 0%, #d8b248 50%, #b88d22 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #c59b27 0%, #ebd48e 50%, #9e7819 100%);
+        }
+
+        .gold-gradient-bg-hover:hover {
+            background: linear-gradient(135deg, #a1781b 0%, #dbb561 50%, #7e5c12 100%);
+        }
+
+        .bg-cream-ivory {
+            background-color: #FDFBF7;
+            background-image:
+                radial-gradient(at 15% 15%, rgba(232, 217, 168, 0.25) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(245, 239, 215, 0.4) 0px, transparent 50%),
+                radial-gradient(#E8D9A8 0.55px, transparent 0.55px);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
+        }
+
+        /* Tema Black Gold untuk Baki Masa */
+        .bg-black-gold {
+            background: radial-gradient(circle at top center, #262218 0%, #12110E 65%, #090807 100%);
+            border: 1.5px solid #B8922A;
+        }
+
+        /* Tema Peach Ivory untuk Status Kehadiran Tetamu */
+        .bg-peach-ivory {
+            background: linear-gradient(135deg, #FFFDF9 0%, #FFF2E6 55%, #FDE3CF 100%);
+            border: 1.5px solid #F3C5A3;
+        }
+
+        /* Badge Merah Perak (Tidak Hadir) */
+        .badge-merah-perak {
+            background: linear-gradient(135deg, #B91C1C 0%, #DC2626 65%, #991B1B 100%);
+            color: #F8FAFC;
+            border: 1.5px solid #CBD5E1;
+            box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25), inset 0 1px 0 rgba(226, 232, 240, 0.5);
+        }
+
+        .peach-progress-fill {
+            background: linear-gradient(90deg, #16A34A 0%, #10B981 50%, #059669 100%);
+            background-size: 200% 200%;
+            animation: shimmerProgress 2.8s ease infinite;
+        }
+
+        @keyframes shimmerProgress {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes brideGroomBounce {
+            0%, 100% { transform: translate(-50%, 0px) rotate(-2deg); }
+            50% { transform: translate(-50%, -6px) rotate(2deg); }
+        }
+
+        .bride-groom-float {
+            animation: brideGroomBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.22); }
+        }
+
+        .heart-pulse {
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        /* Flip Calendar Card with Rings Styling (Black Gold Edition) */
+        .calendar-card-wrapper {
+            perspective: 1000px;
+        }
+
+        .calendar-card {
+            position: relative;
+            background: linear-gradient(180deg, #27241D 0%, #1A1813 50%, #12100C 50.5%, #0B0A08 100%);
+            border: 1.5px solid #CEAC4A;
+            border-radius: 1rem;
+            box-shadow: 0 10px 22px -4px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(235, 212, 142, 0.35);
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .calendar-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1.5px;
+            background: rgba(218, 194, 120, 0.35);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+            pointer-events: none;
+        }
+
+        .calendar-rings {
+            position: absolute;
+            top: -8px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-evenly;
+            padding: 0 18%;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .calendar-ring {
+            width: 7px;
+            height: 16px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #96741F 0%, #F5EFD7 45%, #735716 100%);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+            border: 0.5px solid #302306;
+        }
+
+        @keyframes calendarPageFlip {
+            0% {
+                transform: rotateX(0deg) translateY(0) scale(1);
+                box-shadow: 0 10px 22px -4px rgba(0, 0, 0, 0.65);
+            }
+            40% {
+                transform: rotateX(68deg) translateY(-10px) scale(0.95);
+                box-shadow: 0 18px 28px -5px rgba(218, 194, 120, 0.35);
+            }
+            75% {
+                transform: rotateX(-12deg) translateY(2px) scale(1.02);
+            }
+            100% {
+                transform: rotateX(0deg) translateY(0) scale(1);
+                box-shadow: 0 10px 22px -4px rgba(0, 0, 0, 0.65);
+            }
+        }
+
+        .calendar-flip-active {
+            animation: calendarPageFlip 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .gold-badge {
+            background-color: #FAF6E8;
+            border: 1.5px solid #E8D9A8;
+            color: #735716;
+        }
+
+        /* Mobile Frame Simulator Mode */
+        body.mobile-preview-mode {
+            background-color: #1f2937 !important;
+            background-image: none !important;
+            padding: 1rem 0.5rem;
+            align-items: center;
+        }
+
+        body.mobile-preview-mode #appViewportContainer {
+            width: 100%;
+            max-width: 412px;
+            min-height: 820px;
+            margin: 0 auto;
+            border: 10px solid #111827;
+            border-radius: 2.75rem;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.55), 0 0 0 2px #374151;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background-color: #FDFBF7;
+            background-image:
+                radial-gradient(at 15% 15%, rgba(232, 217, 168, 0.25) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(245, 239, 215, 0.4) 0px, transparent 50%),
+                radial-gradient(#E8D9A8 0.55px, transparent 0.55px);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
+            position: relative;
+        }
+
+        body.mobile-preview-mode #mainContainer {
+            padding: 0.95rem 0.7rem !important;
+            gap: 0.95rem !important;
+        }
+
+        body.mobile-preview-mode #mainContainer > div {
+            padding: 1.05rem 0.85rem !important;
+            border-radius: 1.35rem !important;
+        }
+
+        body.mobile-preview-mode #mainEventTitle {
+            font-size: 1.05rem !important;
+            line-height: 1.25 !important;
+            letter-spacing: -0.02em !important;
+        }
+
+        body.mobile-preview-mode #headerTabButtons button {
+            padding: 0.4rem 0.65rem !important;
+            font-size: 11px !important;
+        }
+
+        body.mobile-preview-mode #tabContentInfo > div {
+            width: 100%;
+            justify-content: center;
+            padding: 0.5rem 0.75rem !important;
+            font-size: 11.5px !important;
+        }
+
+        body.mobile-preview-mode #statusBadgesGrid {
+            gap: 0.35rem !important;
+        }
+
+        body.mobile-preview-mode #statusBadgesGrid > div {
+            padding: 0.45rem 0.2rem !important;
+            border-radius: 0.65rem !important;
+        }
+
+        body.mobile-preview-mode #statusBadgesGrid .badge-label {
+            font-size: 8.5px !important;
+        }
+
+        body.mobile-preview-mode #statusBadgesGrid .badge-value {
+            font-size: 11px !important;
+        }
+
+        body.mobile-preview-mode h3 {
+            font-size: 1.05rem !important;
+        }
+
+        body.mobile-preview-mode #cdDays,
+        body.mobile-preview-mode #cdHours,
+        body.mobile-preview-mode #cdMinutes,
+        body.mobile-preview-mode #cdSeconds {
+            font-size: 1.35rem !important;
+        }
+
+        body.mobile-preview-mode #rsvpForm input,
+        body.mobile-preview-mode #rsvpForm select {
+            font-size: 16px !important;
+            padding-top: 0.75rem !important;
+            padding-bottom: 0.75rem !important;
+        }
+
+        body.mobile-preview-mode #rsvpForm .grid {
+            grid-template-columns: 1fr !important;
+            gap: 0.85rem !important;
+        }
+
+        body.mobile-preview-mode #vendorListContainer {
+            grid-template-columns: 1fr !important;
+        }
+
+        body.mobile-preview-mode table {
+            font-size: 12px !important;
+        }
+
+        body.mobile-preview-mode th,
+        body.mobile-preview-mode td {
+            padding: 0.55rem 0.5rem !important;
+        }
+
+        @media (max-width: 640px) {
+            #rsvpForm input,
+            #rsvpForm select {
+                font-size: 16px !important;
+            }
+        }
+
+        body.mobile-preview-mode #mobileNotch {
+            display: flex !important;
+        }
+
+        * {
+            transition: all 0.2s ease-in-out;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DAC278;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-cream-ivory font-sans text-gray-800 min-h-full flex flex-col justify-between selection:bg-gold-100 selection:text-gold-900">
+
+    <!-- ========================================================================= -->
+    <!-- KONFIGURASI LALAI (UNTUK SETUP PELANGGAN BARU DALAM 1 MINIT)              -->
+    <!-- ========================================================================= -->
+    <script>
+        const DEFAULT_EVENT_CONFIG = {
+            brandName: "TITHONIA EVENT",
+            brandTagline: '"Where Moments Bloom"',
+            badgeText: "Undangan Eksklusif",
+            eventTitle: "Majlis Pembukaan & Perkahwinan",
+            eventDateText: "23 Januari 2027 (Sabtu)",
+            eventVenueText: "Tithonia Event",
+            countdownISO: "2027-01-23T11:00:00+08:00",
+            maxCapacity: 700,
+            adminPin: "2027",
+            // Tampal URL Google Apps Script Web App (/exec) di sini jika ingin sambung terus
+            googleScriptUrl: ""
+        };
+    </script>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-[100] hidden transform transition-all duration-300 translate-y-4 opacity-0 max-w-sm w-full px-4">
+        <div id="toastCard" class="bg-gray-900 text-white border border-gold-400 rounded-2xl p-4 shadow-2xl flex items-start space-x-3">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5"></i>
+            <div class="flex-1 text-xs sm:text-sm">
+                <p id="toastTitle" class="font-bold text-gold-200">Berjaya</p>
+                <p id="toastMsg" class="text-gray-200 mt-0.5 leading-relaxed"></p>
+            </div>
+            <button type="button" onclick="hideToast()" class="text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin PIN Modal -->
+    <div id="adminPinModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-[90] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-gold-300 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <div class="flex items-center space-x-2">
+                    <span class="w-8 h-8 rounded-full gold-gradient-bg text-white flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                    <h4 class="font-serif font-bold text-gray-900">Akses Mod Admin</h4>
+                </div>
+                <button type="button" onclick="closePinModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-gray-600">Masukkan kata laluan PIN Admin untuk mengurus tetamu, tetapan majlis, dan menghantar mesej Follow Up.</p>
+            <div>
+                <input type="password" id="adminPinInput" maxlength="8" placeholder="••••" class="w-full text-center tracking-[0.5em] text-lg font-bold py-3 px-4 rounded-xl border border-gold-300 bg-gold-50/40 focus:ring-2 focus:ring-gold-400 focus:outline-none">
+                <p id="pinErrorMsg" class="text-xs text-rose-600 font-semibold mt-1.5 hidden">PIN tidak sah. Sila cuba lagi.</p>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 cursor-pointer">Batal</button>
+                <button type="button" onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl text-xs font-bold gold-gradient-bg gold-gradient-bg-hover text-white shadow-md cursor-pointer">Buka Kunci</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Tetamu Modal -->
+    <div id="editGuestModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-[90] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-gold-300 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <div class="flex items-center space-x-2">
+                    <span class="w-8 h-8 rounded-full gold-gradient-bg text-white flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </span>
+                    <h4 class="font-serif font-bold text-gray-900">Kemaskini Maklumat Tetamu</h4>
+                </div>
+                <button type="button" onclick="closeEditGuestModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <input type="hidden" id="editGuestId">
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold uppercase text-gray-700 mb-1">Nama Tetamu</label>
+                    <input type="text" id="editGuestNama" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-300 bg-gray-50 font-semibold text-gray-800">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold uppercase text-gray-700 mb-1">Status</label>
+                        <select id="editGuestStatus" class="w-full px-3 py-2.5 rounded-xl border border-gold-300 bg-gray-50 font-semibold text-gray-800">
+                            <option value="Hadir">Hadir</option>
+                            <option value="Tidak Hadir">Tidak Hadir</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold uppercase text-gray-700 mb-1">Pax</label>
+                        <input type="number" id="editGuestPax" min="0" max="20" class="w-full px-3 py-2.5 rounded-xl border border-gold-300 bg-gray-50 font-semibold text-gray-800">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold uppercase text-gray-700 mb-1">WhatsApp (+60)</label>
+                        <input type="text" id="editGuestTelefon" placeholder="0138703384" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-300 bg-gray-50 font-semibold text-gray-800">
+                    </div>
+                    <div>
+                        <label class="block font-bold uppercase text-gray-700 mb-1">Medium Jemputan</label>
+                        <select id="editGuestMedium" class="w-full px-3 py-2.5 rounded-xl border border-gold-300 bg-gray-50 font-semibold text-gray-800">
+                            <option value="KAD DIGITAL">KAD DIGITAL</option>
+                            <option value="KAD FIZIKAL">KAD FIZIKAL</option>
+                            <option value="WHATSAPP">WHATSAPP</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="flex gap-2 pt-2">
+                <button type="button" onclick="closeEditGuestModal()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 cursor-pointer">Batal</button>
+                <button type="button" onclick="saveEditedGuest()" class="flex-1 py-2.5 rounded-xl text-xs font-bold gold-gradient-bg gold-gradient-bg-hover text-white shadow-md cursor-pointer">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Follow Up WhatsApp Composer Page / View -->
+    <div id="followUpPageModal" class="fixed inset-0 bg-cream-ivory z-[95] hidden overflow-y-auto">
+        <div class="max-w-2xl mx-auto px-4 py-8 sm:py-12 space-y-6">
+            <div class="flex items-center justify-between bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-gold-200 shadow-gold-card">
+                <button type="button" onclick="closeFollowUpPage()" class="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-900 border border-gold-300 text-xs font-bold cursor-pointer">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Kembali ke Rekod</span>
+                </button>
+                <div class="text-right">
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-gold-600 block">Sistem Susulan Tetamu</span>
+                    <h3 class="font-serif text-base sm:text-lg font-bold text-gray-900">Draf Mesej Follow Up WhatsApp</h3>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gold-200 shadow-gold-card space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gold-50/80 border border-gold-200">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-11 h-11 rounded-full gold-gradient-bg text-white flex items-center justify-center font-bold text-lg shadow-sm">
+                            <i class="fa-solid fa-user-clock"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-gold-700">Penerima Mesej Susulan</span>
+                            <h4 id="fuGuestName" class="text-base sm:text-lg font-extrabold text-gray-900 uppercase">NAMA TETAMU</h4>
+                            <p id="fuGuestMeta" class="text-xs text-gray-600 font-medium">Status Semasa: Hadir (2 Pax)</p>
+                        </div>
+                    </div>
+                    <div class="sm:text-right">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 block mb-1">Nombor WhatsApp</span>
+                        <input type="text" id="fuGuestPhone" class="px-3 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50/70 text-emerald-800 font-bold text-xs sm:text-sm w-full sm:w-44 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Pilih Templat Ayat Susulan:</label>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="applyFollowUpTemplate('pengesahan')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gold-100 hover:bg-gold-200 text-gold-900 border border-gold-300 cursor-pointer">
+                            1. Pengesahan Akhir Kehadiran
+                        </button>
+                        <button type="button" onclick="applyFollowUpTemplate('peringatan')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 cursor-pointer">
+                            2. Peringatan Majlis Dah Dekat
+                        </button>
+                        <button type="button" onclick="applyFollowUpTemplate('belum_sah')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 cursor-pointer">
+                            3. Tanya Jadi Hadir / Tidak
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label for="fuMessageDraft" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                            Draf Ayat WhatsApp (Boleh Disunting)
+                        </label>
+                        <button type="button" onclick="copyFollowUpDraft()" class="text-[11px] font-bold text-gold-700 hover:text-gold-900 flex items-center gap-1 cursor-pointer">
+                            <i class="fa-regular fa-copy"></i> Salin Ayat
+                        </button>
+                    </div>
+                    <textarea id="fuMessageDraft" rows="9" class="w-full p-4 rounded-2xl border border-gold-300 bg-gray-50/60 text-gray-800 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-gold-400 focus:border-gold-500 focus:outline-none font-medium"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="button" onclick="closeFollowUpPage()" class="sm:w-1/3 py-3.5 px-5 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs sm:text-sm cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="button" onclick="sendFollowUpToWhatsApp()" class="sm:w-2/3 py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/25 flex items-center justify-center space-x-2 cursor-pointer active:scale-[0.99]">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Sent ke WhatsApp Tetamu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Viewport Wrapper -->
+    <div id="appViewportContainer" class="w-full min-h-full flex flex-col justify-between">
+        
+        <!-- Simulated Phone Speaker Notch -->
+        <div id="mobileNotch" class="hidden w-full bg-gray-900 text-white text-[10px] font-bold px-6 py-1.5 items-center justify-between sticky top-0 z-50">
+            <span>9:41</span>
+            <div class="w-20 h-3.5 bg-black rounded-full border border-gray-800"></div>
+            <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- Top Brand Header -->
+        <header class="w-full bg-white/90 backdrop-blur-md border-b border-gold-200/60 sticky top-0 z-40">
+            <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center space-x-2.5 min-w-0">
+                    <div id="headerBrandInitial" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full gold-gradient-bg flex items-center justify-center text-white font-serif text-lg sm:text-xl font-bold shadow-md">
+                        T
+                    </div>
+                    <div class="truncate">
+                        <h1 id="headerBrandTitle" class="font-serif text-base sm:text-xl font-black tracking-wide gold-title leading-none truncate">TITHONIA EVENT</h1>
+                        <p id="headerBrandTagline" class="text-[10px] sm:text-xs font-semibold text-gold-700 italic tracking-wider mt-0.5 truncate">"Where Moments Bloom"</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+                    <!-- Sync Status Indicator (Jika Google Sheets disambung) -->
+                    <span id="cloudSyncBadge" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 border border-gray-200">
+                        <i class="fa-solid fa-database text-[9px]"></i>
+                        <span id="cloudSyncText">Mod Lokal</span>
+                    </span>
+
+                    <!-- Mobile / Desktop View Toggle -->
+                    <button type="button" onclick="toggleMobilePreview()" id="mobilePreviewBtn" class="flex items-center space-x-1 text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-full bg-gold-50 hover:bg-gold-100 text-gold-900 border border-gold-300 transition-colors cursor-pointer" title="Uji Paparan Telefon Pintar">
+                        <i id="mobilePreviewIcon" class="fa-solid fa-mobile-screen-button text-gold-600"></i>
+                        <span id="mobilePreviewText">View Phone</span>
+                    </button>
+
+                    <!-- Admin Mode Toggle -->
+                    <button type="button" onclick="handleAdminButtonClick()" id="adminModeBtn" class="flex items-center space-x-1 text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gold-100 text-gray-700 hover:text-gold-900 border border-gray-300 transition-colors cursor-pointer" title="Buka / Kunci Mod Admin">
+                        <i id="adminModeIcon" class="fa-solid fa-lock text-gold-600"></i>
+                        <span id="adminModeText" class="hidden sm:inline">Mod Admin</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="mainContainer" class="max-w-4xl mx-auto px-3 sm:px-4 py-6 sm:py-10 flex-grow w-full space-y-6 sm:space-y-8">
+            
+            <!-- Title Box with Interactive Tabs -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-8 border border-gold-200/80 shadow-gold-card text-center space-y-4 sm:space-y-5 relative overflow-hidden">
+                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full gold-badge text-[10px] sm:text-xs font-extrabold uppercase tracking-widest shadow-sm">
+                    <i class="fa-solid fa-crown text-gold-500"></i>
+                    <span id="displayBadgeText">Undangan Eksklusif</span>
+                </div>
+
+                <!-- Tajuk Sebaris Kemas -->
+                <h2 id="mainEventTitle" class="font-sans text-[17px] min-[400px]:text-xl sm:text-3xl md:text-4xl font-extrabold gold-title leading-snug tracking-tight whitespace-nowrap">
+                    Majlis Pembukaan &amp; Perkahwinan
+                </h2>
+
+                <!-- Navigation Tabs -->
+                <div id="headerTabButtons" class="flex items-center justify-center gap-1.5 sm:gap-2 pt-0.5 border-b border-gold-100 pb-4">
+                    <button type="button" id="tabBtnInfo" onclick="switchHeaderTab('info')" class="px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 gold-gradient-bg text-white shadow-sm cursor-pointer">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Info Utama</span>
+                    </button>
+                    <button type="button" id="tabBtnAturcara" onclick="switchHeaderTab('aturcara')" class="px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 bg-gold-50 text-gold-900 hover:bg-gold-100 border border-gold-200 cursor-pointer">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Atur Cara</span>
+                    </button>
+                    <button type="button" id="tabBtnVendor" onclick="switchHeaderTab('vendor')" class="px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 bg-gold-50 text-gold-900 hover:bg-gold-100 border border-gold-200 cursor-pointer">
+                        <i class="fa-solid fa-store"></i>
+                        <span>Senarai Vendor</span>
+                    </button>
+                </div>
+
+                <!-- Tab 1: Info Utama -->
+                <div id="tabContentInfo" class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 pt-0.5">
+                    <div class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-gold-50/80 shadow-xs text-xs sm:text-sm font-bold text-gray-800 border border-gold-200">
+                        <i class="fa-solid fa-calendar-check text-gold-600 text-sm sm:text-base"></i>
+                        <span><strong>Tarikh:</strong> <span id="displayEventDate">23 Januari 2027 (Sabtu)</span></span>
+                    </div>
+
+                    <div class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-gold-50/80 shadow-xs text-xs sm:text-sm font-bold text-gray-800 border border-gold-200">
+                        <i class="fa-solid fa-location-dot text-gold-600 text-sm sm:text-base"></i>
+                        <span><strong>Tempat:</strong> <span id="displayEventVenue">Tithonia Event</span></span>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Atur Cara Majlis -->
+                <div id="tabContentAturcara" class="hidden text-left max-w-xl mx-auto space-y-3 pt-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-gold-800">Jadual Perjalanan Majlis</span>
+                        <button type="button" id="btnEditAturCara" onclick="toggleEditAturCara()" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 cursor-pointer">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i> Edit Atur Cara
+                        </button>
+                    </div>
+                    <div id="aturCaraListContainer" class="space-y-2"></div>
+                </div>
+
+                <!-- Tab 3: Senarai Vendor -->
+                <div id="tabContentVendor" class="hidden text-left max-w-2xl mx-auto space-y-3 pt-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-gold-800">Rakan Strategik &amp; Vendor Rasmi</span>
+                        <button type="button" id="btnEditVendor" onclick="toggleEditVendor()" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 cursor-pointer">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i> Edit Vendor
+                        </button>
+                    </div>
+                    <div id="vendorListContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+            </div>
+
+            <!-- Countdown Timer Section -->
+            <div class="bg-black-gold rounded-3xl p-5 sm:p-8 shadow-black-gold text-center relative overflow-hidden">
+                <div class="inline-flex items-center space-x-2 text-[11px] sm:text-xs font-extrabold tracking-widest uppercase text-gold-200 mb-6 bg-white/5 px-4 py-1.5 rounded-full border border-gold-500/50 shadow-sm">
+                    <i class="fa-solid fa-calendar-days text-gold-400 animate-pulse"></i>
+                    <span>Baki Masa Menjelang Majlis</span>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-2xl mx-auto pt-1">
+                    <div class="calendar-card-wrapper">
+                        <div id="cardDays" class="calendar-card pt-4 pb-3 px-2 sm:pt-5 sm:pb-4 sm:px-3 flex flex-col items-center justify-center">
+                            <div class="calendar-rings">
+                                <span class="calendar-ring"></span>
+                                <span class="calendar-ring"></span>
+                            </div>
+                            <span id="cdDays" class="font-sans text-2xl sm:text-4xl font-black gold-title-bright tracking-tight z-10">00</span>
+                            <span class="text-[10px] sm:text-[11px] font-extrabold tracking-widest uppercase text-gold-300 mt-1.5 z-10">Hari</span>
+                        </div>
+                    </div>
+
+                    <div class="calendar-card-wrapper">
+                        <div id="cardHours" class="calendar-card pt-4 pb-3 px-2 sm:pt-5 sm:pb-4 sm:px-3 flex flex-col items-center justify-center">
+                            <div class="calendar-rings">
+                                <span class="calendar-ring"></span>
+                                <span class="calendar-ring"></span>
+                            </div>
+                            <span id="cdHours" class="font-sans text-2xl sm:text-4xl font-black gold-title-bright tracking-tight z-10">00</span>
+                            <span class="text-[10px] sm:text-[11px] font-extrabold tracking-widest uppercase text-gold-300 mt-1.5 z-10">Jam</span>
+                        </div>
+                    </div>
+
+                    <div class="calendar-card-wrapper">
+                        <div id="cardMinutes" class="calendar-card pt-4 pb-3 px-2 sm:pt-5 sm:pb-4 sm:px-3 flex flex-col items-center justify-center">
+                            <div class="calendar-rings">
+                                <span class="calendar-ring"></span>
+                                <span class="calendar-ring"></span>
+                            </div>
+                            <span id="cdMinutes" class="font-sans text-2xl sm:text-4xl font-black gold-title-bright tracking-tight z-10">00</span>
+                            <span class="text-[10px] sm:text-[11px] font-extrabold tracking-widest uppercase text-gold-300 mt-1.5 z-10">Minit</span>
+                        </div>
+                    </div>
+
+                    <div class="calendar-card-wrapper">
+                        <div id="cardSeconds" class="calendar-card pt-4 pb-3 px-2 sm:pt-5 sm:pb-4 sm:px-3 flex flex-col items-center justify-center">
+                            <div class="calendar-rings">
+                                <span class="calendar-ring"></span>
+                                <span class="calendar-ring"></span>
+                            </div>
+                            <span id="cdSeconds" class="font-sans text-2xl sm:text-4xl font-black text-amber-300 tracking-tight z-10">00</span>
+                            <span class="text-[10px] sm:text-[11px] font-extrabold tracking-widest uppercase text-gold-300 mt-1.5 z-10">Saat</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Peach Ivory Attendance Capacity Box -->
+            <div class="bg-peach-ivory rounded-3xl p-5 sm:p-7 shadow-peach-card space-y-4 relative overflow-hidden">
+                <div class="flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-black">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-8 h-8 rounded-full bg-orange-200/80 text-black flex items-center justify-center shadow-inner border border-orange-300 shrink-0">
+                            <i class="fa-solid fa-heart heart-pulse text-rose-600"></i>
+                        </span>
+                        <div>
+                            <span class="block font-extrabold text-black leading-tight">Status Kehadiran Tetamu</span>
+                            <span class="text-[10px] sm:text-[11px] font-semibold text-black/80">Sasaran Kapasiti: <span id="displayTargetCapacity">700</span> Tetamu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="statusBadgesGrid" class="grid grid-cols-4 gap-1.5 sm:gap-2.5 text-center">
+                    <div class="bg-emerald-600 text-white py-2 px-1 sm:px-2.5 rounded-xl border border-emerald-700 shadow-xs flex flex-col items-center justify-center">
+                        <span class="badge-label text-[9px] sm:text-[10px] font-bold uppercase tracking-wider opacity-95 whitespace-nowrap">
+                            <i class="fa-solid fa-user-check mr-0.5"></i>Hadir
+                        </span>
+                        <strong id="countHadir" class="badge-value text-xs sm:text-sm font-black mt-0.5">0</strong>
+                    </div>
+
+                    <div class="badge-merah-perak py-2 px-1 sm:px-2.5 rounded-xl flex flex-col items-center justify-center">
+                        <span class="badge-label text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-100 whitespace-nowrap">
+                            <i class="fa-solid fa-user-xmark mr-0.5 text-slate-200"></i>Tidak
+                        </span>
+                        <strong id="countTidakHadir" class="badge-value text-xs sm:text-sm font-black mt-0.5 text-white">0</strong>
+                    </div>
+
+                    <div class="bg-amber-950 text-gold-200 py-2 px-1 sm:px-2.5 rounded-xl border border-gold-500/60 shadow-xs flex flex-col items-center justify-center">
+                        <span class="badge-label text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-gold-300 whitespace-nowrap">
+                            Jumlah Pax
+                        </span>
+                        <span class="badge-value text-xs sm:text-sm font-black mt-0.5 whitespace-nowrap"><strong id="currentPax">0</strong>/<span id="displayMaxPaxBadge">700</span></span>
+                    </div>
+
+                    <div class="bg-white text-black py-2 px-1 sm:px-2.5 rounded-xl border-2 border-black shadow-xs flex flex-col items-center justify-center">
+                        <span class="badge-label text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-black whitespace-nowrap">
+                            Baki Pax
+                        </span>
+                        <strong id="remainingPax" class="badge-value text-xs sm:text-sm font-black mt-0.5 text-black">700</strong>
+                    </div>
+                </div>
+
+                <div class="pt-7 pb-1 relative">
+                    <div id="brideGroomMarker" class="bride-groom-float absolute top-0 transition-all duration-700 z-10 flex flex-col items-center" style="left: 4%;">
+                        <div class="bg-white px-2.5 py-0.5 rounded-full shadow-md border border-black/80 text-sm sm:text-base whitespace-nowrap flex items-center gap-1">
+                            <span>👰🏻‍♀️🤵🏻‍♂️</span>
+                            <span id="percentLabel" class="text-[10px] font-black text-black">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full bg-white/95 rounded-full h-3.5 p-0.5 border border-orange-300 shadow-inner overflow-hidden">
+                        <div id="capacityBar" class="peach-progress-fill h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RSVP Registration Form Section -->
+            <div class="bg-white rounded-3xl p-5 sm:p-9 border border-gold-200/90 shadow-gold-card relative">
+                <div class="mb-5 pb-3 border-b border-gray-100 flex items-center justify-between">
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-gray-900">Borang Pengesahan Kehadiran</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">Sila lengkapkan maklumat pengesahan anda di bawah</p>
+                    </div>
+                    <span class="text-[11px] text-rose-500 font-semibold">* Wajib diisi</span>
+                </div>
+
+                <form id="rsvpForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                    <div>
+                        <label for="namaInput" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                            Sila isi nama anda <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gold-600">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="namaInput" list="guestNamesList" autocomplete="off" required placeholder="Taip atau pilih nama anda..." class="w-full pl-10 pr-4 py-3.5 bg-gray-50/50 border border-gold-300 text-gray-800 text-sm rounded-xl focus:ring-2 focus:ring-gold-400 focus:border-gold-500 block shadow-sm font-medium">
+                            <datalist id="guestNamesList"></datalist>
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-1">Cadangan nama akan dipaparkan secara automatik semasa anda menaip.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                        <div>
+                            <label for="statusKehadiran" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                                Status Kehadiran <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gold-600">
+                                    <i class="fa-solid fa-clipboard-user"></i>
+                                </span>
+                                <select id="statusKehadiran" onchange="handleStatusChange()" required class="w-full pl-10 pr-4 py-3.5 bg-gray-50/50 border border-gold-300 text-gray-800 text-sm rounded-xl focus:ring-2 focus:ring-gold-400 focus:border-gold-500 block shadow-sm font-semibold">
+                                    <option value="Hadir">Hadir</option>
+                                    <option value="Tidak Hadir">Tidak Hadir</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="paxWrapper">
+                            <label for="jumlahPax" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                                Jumlah Kehadiran (Pax) <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gold-600">
+                                    <i class="fa-solid fa-users"></i>
+                                </span>
+                                <select id="jumlahPax" required class="w-full pl-10 pr-4 py-3.5 bg-gray-50/50 border border-gold-300 text-gray-800 text-sm rounded-xl focus:ring-2 focus:ring-gold-400 focus:border-gold-500 block shadow-sm font-semibold">
+                                    <option value="1">1 Pax (Seorang)</option>
+                                    <option value="2">2 Pax (Pasangan)</option>
+                                    <option value="3">3 Pax (Keluarga)</option>
+                                    <option value="4">4 Pax (Keluarga)</option>
+                                    <option value="5">5 Pax (Keluarga)</option>
+                                    <option value="6">6 Pax</option>
+                                    <option value="7">7 Pax</option>
+                                    <option value="8">8 Pax</option>
+                                    <option value="9">9 Pax</option>
+                                    <option value="10">10 Pax (1 Meja Penuh)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                        <div>
+                            <label for="kategoriTetamu" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                                Medium / Kategori Jemputan
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gold-600">
+                                    <i class="fa-solid fa-tag"></i>
+                                </span>
+                                <select id="kategoriTetamu" class="w-full pl-10 pr-4 py-3.5 bg-gray-50/50 border border-gold-300 text-gray-800 text-sm rounded-xl focus:ring-2 focus:ring-gold-400 focus:border-gold-500 block shadow-sm font-medium">
+                                    <option value="KAD DIGITAL">KAD DIGITAL</option>
+                                    <option value="KAD FIZIKAL">KAD FIZIKAL</option>
+                                    <option value="WHATSAPP">WHATSAPP</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="noTelefon" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                                No. Telefon WhatsApp (+60)
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gold-600">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </span>
+                                <input type="tel" id="noTelefon" placeholder="Contoh: 0138703384" class="w-full pl-10 pr-4 py-3.5 bg-gray-50/50 border border-gold-300 text-gray-800 text-sm rounded-xl focus:ring-2 focus:ring-gold-400 focus:border-gold-500 block shadow-sm font-medium">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" id="submitRsvpBtn" class="w-full py-4 px-6 rounded-2xl gold-gradient-bg gold-gradient-bg-hover text-white font-extrabold text-sm sm:text-base tracking-wide shadow-gold-glow flex items-center justify-center space-x-2 cursor-pointer active:scale-[0.99]">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Hantar Pengesahan Kehadiran</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Panel Kawalan Admin (Maklumat Tetamu Jemputan + Tetapan Majlis & Google Sheets) -->
+            <div id="adminDashboardPanel" class="hidden space-y-6">
+                
+                <!-- 1. Kad Tetapan Majlis & Sambungan Google Sheets (Untuk Setup Pelanggan) -->
+                <div class="bg-white rounded-3xl p-5 sm:p-7 border border-gold-300 shadow-gold-card space-y-4">
+                    <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="w-9 h-9 rounded-xl gold-gradient-bg text-white flex items-center justify-center shadow-xs">
+                                <i class="fa-solid fa-sliders"></i>
+                            </span>
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-gold-600 block">Konfigurasi Pantas (Setup Pelanggan)</span>
+                                <h3 class="font-serif text-lg font-bold text-gray-900">Tetapan Majlis &amp; Google Sheets</h3>
+                            </div>
+                        </div>
+                        <button type="button" onclick="toggleConfigDrawer()" id="toggleConfigBtn" class="px-3 py-1.5 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-900 border border-gold-300 text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-chevron-down mr-1"></i> Buka Tetapan
+                        </button>
+                    </div>
+
+                    <div id="eventConfigDrawer" class="hidden space-y-4 pt-1 text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold uppercase text-gray-700 mb-1">Nama Jenama / Penganjur</label>
+                                <input type="text" id="cfgBrandName" class="w-full px-3 py-2 rounded-xl border border-gold-300 bg-gray-50 font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold uppercase text-gray-700 mb-1">Slogan / Tagline</label>
+                                <input type="text" id="cfgBrandTagline" class="w-full px-3 py-2 rounded-xl border border-gold-300 bg-gray-50 font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold uppercase text-gray-700 mb-1">Tajuk Utama Majlis</label>
+                                <input type="text" id="cfgEventTitle" class="w-full px-3 py-2 rounded-xl border border-gold-300 bg-gray-50 font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold uppercase text-gray-700 mb-1">Teks Tarikh Majlis</label>
+                                <input type="text" id="cfgEventDateText" placeholder="Contoh: 15 Ogos 2027 (Ahad)" class="w-full px-3 py-2 rounded-xl border border-gold-300 bg-gray-50 font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold uppercase text-gray-700 mb-1">Tempat / Lokasi Majlis</label>
+                                <input type="text" id="cfgEventVenueText" class="w-full px-3 py-2 rounded-xl border border-gold-300 bg-gray-50 font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold uppercase text-gray-700 mb-1">Tarikh &amp; Masa Countdown</label>
+                                <input type="datetime-local" id="cfgCountdownPicker" class="w-full px-3 py-2 rounded-xl border border-gold-300 bg-gray-50 font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold uppercase text-gray-700 mb-1">Sasaran Kapasiti (Pax)</label>
+                                <input type="number" id="cfgMaxCapacity" min="10" max="10000" class="w-full px-3 py-2 rounded-xl border border-gold-300 bg-gray-50 font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold uppercase text-gray-700 mb-1">Kata Laluan PIN Admin</label>
+                                <input type="text" id="cfgAdminPin" maxlength="8" class="w-full px-3 py-2 rounded-xl border border-gold-300 bg-gray-50 font-bold tracking-widest">
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                            <label class="block font-extrabold uppercase text-emerald-900">
+                                <i class="fa-solid fa-table mr-1"></i> URL Web App Google Apps Script (Live Sync)
+                            </label>
+                            <input type="url" id="cfgGoogleScriptUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white font-mono text-xs text-gray-800">
+                            <p class="text-[11px] text-emerald-800">Tampal pautan <strong>/exec</strong> daripada Google Apps Script pelanggan di sini supaya semua data RSVP disimpan terus ke Google Sheets secara automatik.</p>
+                        </div>
+
+                        <div class="flex flex-wrap justify-end gap-2 pt-1">
+                            <button type="button" onclick="syncFromGoogleSheet(true)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer flex items-center gap-1.5">
+                                <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Data Google Sheets
+                            </button>
+                            <button type="button" onclick="saveEventConfig()" class="px-5 py-2.5 rounded-xl gold-gradient-bg gold-gradient-bg-hover text-white font-extrabold shadow-sm cursor-pointer">
+                                <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Tetapan Majlis
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Maklumat Tetamu Jemputan (Rekod Status Kehadiran Semasa) -->
+                <div class="bg-white rounded-3xl p-5 sm:p-8 border border-gold-200/90 shadow-gold-card space-y-5">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-4">
+                        <div class="flex items-start space-x-3">
+                            <span class="mt-1 text-gold-600 text-xl">
+                                <i class="fa-solid fa-list-check"></i>
+                            </span>
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-gold-600 block">Maklumat Tetamu Jemputan</span>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-gray-900">Rekod Status Kehadiran Semasa</h3>
+                                <p class="text-xs text-gray-500 mt-0.5">Senarai pengesahan tetamu &amp; pautan terus WhatsApp (+60)</p>
+                            </div>
+                        </div>
+
+                        <div class="relative w-full md:w-72">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                            </span>
+                            <input type="text" id="adminSearchInput" oninput="renderAdminTable()" placeholder="Cari nama tetamu..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-gold-300 text-gray-800 text-xs sm:text-sm rounded-full focus:ring-2 focus:ring-gold-400 focus:outline-none shadow-2xs">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-end gap-2">
+                        <label class="px-3 py-1.5 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-900 border border-gold-300 text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-csv text-gold-600"></i>
+                            <span>Import CSV</span>
+                            <input type="file" id="csvUploadInput" accept=".csv" onchange="handleCSVUpload(event)" class="hidden">
+                        </label>
+                        <button type="button" onclick="exportGuestsCSV()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Eksport CSV</span>
+                        </button>
+                        <button type="button" onclick="resetDemoData()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reset Data</span>
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-gold-200/80 shadow-2xs">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm whitespace-nowrap">
+                            <thead>
+                                <tr class="bg-gold-100/80 text-gold-900 uppercase text-[11px] font-extrabold tracking-wider border-b border-gold-200">
+                                    <th class="py-3.5 px-4">Nama Tetamu</th>
+                                    <th class="py-3.5 px-3 text-center">Status</th>
+                                    <th class="py-3.5 px-3 text-center">Pax</th>
+                                    <th class="py-3.5 px-3 text-center">WhatsApp (+60)</th>
+                                    <th class="py-3.5 px-3 text-center">Follow Up</th>
+                                    <th class="py-3.5 px-3 text-center">Medium</th>
+                                    <th class="py-3.5 px-4 text-center">Tindakan Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminGuestTableBody" class="divide-y divide-gold-100 bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="w-full bg-white/80 border-t border-gold-200/70 py-5 px-4 text-center mt-8">
+            <p id="footerBrandName" class="font-serif text-sm font-bold gold-title">TITHONIA EVENT</p>
+            <p id="footerEventSub" class="text-[11px] text-gray-500 mt-1">Majlis Pembukaan &amp; Perkahwinan &bull; 23 Januari 2027</p>
+        </footer>
+    </div>
+
+    <script>
+        // ==========================================
+        // STATE & KONFIGURASI DINAMIK
+        // ==========================================
+        let eventConfig = JSON.parse(localStorage.getItem("tithonia_event_config_v1")) || { ...DEFAULT_EVENT_CONFIG };
+        let isAdminUnlocked = false;
+        let isEditingAturCara = false;
+        let isEditingVendor = false;
+        let currentFollowUpGuest = null;
+
+        let aturCaraList = JSON.parse(localStorage.getItem("tithonia_aturcara_v1")) || [
+            { masa: "11:00 PG", aktiviti: "Ketibaan Tetamu & Jamuan Makan Bermula" },
+            { masa: "12:15 TGH", aktiviti: "Perasmian Pembukaan Rasmi Majlis" },
+            { masa: "12:45 TGH", aktiviti: "Perarakan Masuk & Persandingan Mempelai" },
+            { masa: "01:30 PTG", aktiviti: "Bacaan Doa, Merenjis & Sesi Bergambar Keluarga" },
+            { masa: "04:00 PTG", aktiviti: "Majlis Bersurai" }
+        ];
+
+        let vendorList = JSON.parse(localStorage.getItem("tithonia_vendors_v1")) || [
+            { peranan: "Lokasi & Dekorasi", nama: "Tithonia Event Hall", ikon: "fa-archway" },
+            { peranan: "Katering Rasmi", nama: "Seri Mahligai Catering", ikon: "fa-utensils" },
+            { peranan: "Busana & Andaman", nama: "Atelier Cinta Bridal", ikon: "fa-vest-patches" },
+            { peranan: "Fotografi & Videografi", nama: "Lensa Emas Studio", ikon: "fa-camera-retro" }
+        ];
+
+        const defaultGuests = [
+            { id: 1, nama: "AMIRHAMZAH", kategori: "KAD FIZIKAL", status: "Hadir", pax: 2, telefon: "0138703384" },
+            { id: 2, nama: "DATO' SRI AHMAD RAZALI", kategori: "KAD FIZIKAL", status: "Hadir", pax: 4, telefon: "0123344556" },
+            { id: 3, nama: "PUAN HAJAH NORAINI ISMAIL", kategori: "KAD DIGITAL", status: "Hadir", pax: 6, telefon: "0198877665" },
+            { id: 4, nama: "CIK NURUL AINA SYAFIQAH", kategori: "WHATSAPP", status: "Tidak Hadir", pax: 0, telefon: "0172233445" },
+            { id: 5, nama: "TUAN HAJI KAMARULZAMAN", kategori: "KAD FIZIKAL", status: "Hadir", pax: 5, telefon: "01111223344" }
+        ];
+
+        let guestsData = JSON.parse(localStorage.getItem("tithonia_rsvp_guests_v2")) || [...defaultGuests];
+
+        // ==========================================
+        // APLIKASI KONFIGURASI KE ANTARA MUKA
+        // ==========================================
+        function applyEventConfigToUI() {
+            document.getElementById("pageDocTitle").textContent = `${eventConfig.eventTitle} | ${eventConfig.brandName}`;
+            document.getElementById("headerBrandInitial").textContent = (eventConfig.brandName || "T").charAt(0).toUpperCase();
+            document.getElementById("headerBrandTitle").textContent = eventConfig.brandName;
+            document.getElementById("headerBrandTagline").textContent = eventConfig.brandTagline;
+            document.getElementById("displayBadgeText").textContent = eventConfig.badgeText || "Undangan Eksklusif";
+            document.getElementById("mainEventTitle").textContent = eventConfig.eventTitle;
+            document.getElementById("displayEventDate").textContent = eventConfig.eventDateText;
+            document.getElementById("displayEventVenue").textContent = eventConfig.eventVenueText;
+            document.getElementById("displayTargetCapacity").textContent = eventConfig.maxCapacity;
+            document.getElementById("displayMaxPaxBadge").textContent = eventConfig.maxCapacity;
+            document.getElementById("footerBrandName").textContent = eventConfig.brandName;
+            document.getElementById("footerEventSub").textContent = `${eventConfig.eventTitle} • ${eventConfig.eventDateText}`;
+
+            const syncBadge = document.getElementById("cloudSyncBadge");
+            const syncText = document.getElementById("cloudSyncText");
+            if (eventConfig.googleScriptUrl && eventConfig.googleScriptUrl.startsWith("http")) {
+                syncBadge.className = "hidden sm:inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200";
+                syncText.textContent = "Google Sheets Live";
+            } else {
+                syncBadge.className = "hidden sm:inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 border border-gray-200";
+                syncText.textContent = "Mod Lokal";
+            }
+
+            document.getElementById("cfgBrandName").value = eventConfig.brandName;
+            document.getElementById("cfgBrandTagline").value = eventConfig.brandTagline;
+            document.getElementById("cfgEventTitle").value = eventConfig.eventTitle;
+            document.getElementById("cfgEventDateText").value = eventConfig.eventDateText;
+            document.getElementById("cfgEventVenueText").value = eventConfig.eventVenueText;
+            document.getElementById("cfgMaxCapacity").value = eventConfig.maxCapacity;
+            document.getElementById("cfgAdminPin").value = eventConfig.adminPin;
+            document.getElementById("cfgGoogleScriptUrl").value = eventConfig.googleScriptUrl || "";
+
+            if (eventConfig.countdownISO) {
+                document.getElementById("cfgCountdownPicker").value = eventConfig.countdownISO.slice(0, 16);
+            }
+        }
+
+        function toggleConfigDrawer() {
+            const drawer = document.getElementById("eventConfigDrawer");
+            const btn = document.getElementById("toggleConfigBtn");
+            const isHidden = drawer.classList.toggle("hidden");
+            btn.innerHTML = isHidden
+                ? '<i class="fa-solid fa-chevron-down mr-1"></i> Buka Tetapan'
+                : '<i class="fa-solid fa-chevron-up mr-1"></i> Tutup Tetapan';
+        }
+
+        function saveEventConfig() {
+            const pickerVal = document.getElementById("cfgCountdownPicker").value;
+            eventConfig = {
+                ...eventConfig,
+                brandName: document.getElementById("cfgBrandName").value.trim() || "TITHONIA EVENT",
+                brandTagline: document.getElementById("cfgBrandTagline").value.trim(),
+                eventTitle: document.getElementById("cfgEventTitle").value.trim() || "Majlis Jemputan",
+                eventDateText: document.getElementById("cfgEventDateText").value.trim(),
+                eventVenueText: document.getElementById("cfgEventVenueText").value.trim(),
+                countdownISO: pickerVal ? `${pickerVal}:00+08:00` : eventConfig.countdownISO,
+                maxCapacity: parseInt(document.getElementById("cfgMaxCapacity").value, 10) || 700,
+                adminPin: document.getElementById("cfgAdminPin").value.trim() || "2027",
+                googleScriptUrl: document.getElementById("cfgGoogleScriptUrl").value.trim()
+            };
+
+            localStorage.setItem("tithonia_event_config_v1", JSON.stringify(eventConfig));
+            applyEventConfigToUI();
+            updateStatistics();
+            updateCountdown();
+            showToast("Tetapan Disimpan", "Maklumat majlis & konfigurasi berjaya dikemaskini.");
+
+            if (eventConfig.googleScriptUrl) {
+                syncFromGoogleSheet(true);
+            }
+        }
+
+        // ==========================================
+        // INTEGRASI GOOGLE SHEETS API (LIVE SYNC)
+        // ==========================================
+        async function syncFromGoogleSheet(showNotification = false) {
+            const url = eventConfig.googleScriptUrl;
+            if (!url || !url.startsWith("http")) return;
+
+            try {
+                const response = await fetch(url);
+                const result = await response.json();
+                if (result.status === "success" && Array.isArray(result.data)) {
+                    guestsData = result.data;
+                    localStorage.setItem("tithonia_rsvp_guests_v2", JSON.stringify(guestsData));
+                    updateStatistics();
+                    populateDatalist();
+                    renderAdminTable();
+                    if (showNotification) {
+                        showToast("Google Sheets Disegerak", `${guestsData.length} rekod tetamu dimuatkan dari pangkalan data.`);
+                    }
+                }
+            } catch (err) {
+                if (showNotification) {
+                    showToast("Ralat Sambungan", "Gagal menyambung ke Google Sheets. Pastikan URL /exec & akses 'Anyone' ditetapkan.", "error");
+                }
+            }
+        }
+
+        async function pushActionToGoogleSheet(payload) {
+            const url = eventConfig.googleScriptUrl;
+            if (!url || !url.startsWith("http")) return;
+
+            try {
+                await fetch(url, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+            } catch (err) {
+                console.error("Ralat hantar ke Google Sheets:", err);
+            }
+        }
+
+        // ==========================================
+        // FORMAT NOMBOR TELEFON (+60)
+        // ==========================================
+        function formatPhoneDisplay(rawPhone) {
+            if (!rawPhone) return "";
+            let digits = String(rawPhone).replace(/\D/g, "");
+            if (!digits) return "";
+            if (digits.startsWith("0")) {
+                digits = "60" + digits.substring(1);
+            } else if (!digits.startsWith("60")) {
+                digits = "60" + digits;
+            }
+            return "+" + digits;
+        }
+
+        function formatPhoneWaDigits(rawPhone) {
+            const formatted = formatPhoneDisplay(rawPhone);
+            return formatted.replace(/\D/g, "");
+        }
+
+        // ==========================================
+        // NOTIFIKASI TOAST
+        // ==========================================
+        let toastTimeout;
+        function showToast(title, message, type = "success") {
+            const banner = document.getElementById("toastBanner");
+            const icon = document.getElementById("toastIcon");
+            const titleEl = document.getElementById("toastTitle");
+            const msgEl = document.getElementById("toastMsg");
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            icon.className = type === "error"
+                ? "fa-solid fa-circle-exclamation text-rose-400 text-lg mt-0.5"
+                : "fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5";
+
+            banner.classList.remove("hidden");
+            setTimeout(() => {
+                banner.classList.remove("translate-y-4", "opacity-0");
+            }, 10);
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideToast, 4000);
+        }
+
+        function hideToast() {
+            const banner = document.getElementById("toastBanner");
+            banner.classList.add("translate-y-4", "opacity-0");
+            setTimeout(() => {
+                banner.classList.add("hidden");
+            }, 300);
+        }
+
+        // ==========================================
+        // NAVIGASI TAB HEADER, ATUR CARA & VENDOR
+        // ==========================================
+        function switchHeaderTab(tabName) {
+            const tabs = {
+                info: { btn: document.getElementById("tabBtnInfo"), content: document.getElementById("tabContentInfo") },
+                aturcara: { btn: document.getElementById("tabBtnAturcara"), content: document.getElementById("tabContentAturcara") },
+                vendor: { btn: document.getElementById("tabBtnVendor"), content: document.getElementById("tabContentVendor") }
+            };
+
+            const activeClasses = ["gold-gradient-bg", "text-white", "shadow-sm"];
+            const inactiveClasses = ["bg-gold-50", "text-gold-900", "hover:bg-gold-100", "border", "border-gold-200"];
+
+            Object.keys(tabs).forEach(key => {
+                const { btn, content } = tabs[key];
+                if (key === tabName) {
+                    content.classList.remove("hidden");
+                    btn.classList.remove(...inactiveClasses);
+                    btn.classList.add(...activeClasses);
+                } else {
+                    content.classList.add("hidden");
+                    btn.classList.remove(...activeClasses);
+                    btn.classList.add(...inactiveClasses);
+                }
+            });
+        }
+
+        function renderAturCara() {
+            const container = document.getElementById("aturCaraListContainer");
+            if (!container) return;
+
+            if (isEditingAturCara) {
+                container.innerHTML = aturCaraList.map((item, idx) => `
+                    <div class="flex items-center gap-2 bg-gold-50/70 p-2 rounded-xl border border-gold-200">
+                        <input type="text" value="${item.masa}" onchange="aturCaraList[${idx}].masa = this.value" class="w-24 text-xs font-bold px-2 py-1.5 rounded-lg border border-gold-300 bg-white">
+                        <input type="text" value="${item.aktiviti}" onchange="aturCaraList[${idx}].aktiviti = this.value" class="flex-1 text-xs px-2 py-1.5 rounded-lg border border-gold-300 bg-white">
+                        <button type="button" onclick="removeAturCara(${idx})" class="text-rose-600 hover:text-rose-800 px-1.5 cursor-pointer">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `).join("") + `
+                    <button type="button" onclick="addAturCara()" class="w-full py-2 rounded-xl text-xs font-bold bg-gold-100 hover:bg-gold-200 text-gold-900 border border-gold-300 cursor-pointer">
+                        <i class="fa-solid fa-plus mr-1"></i> Tambah Baris Atur Cara
+                    </button>
+                `;
+            } else {
+                container.innerHTML = aturCaraList.map(item => `
+                    <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-gold-50/70 border border-gold-200/80 text-xs sm:text-sm">
+                        <span class="font-extrabold text-gold-800 whitespace-nowrap bg-white px-2.5 py-1 rounded-lg border border-gold-200 shadow-2xs">${item.masa}</span>
+                        <span class="font-semibold text-gray-800 flex-1 text-right sm:text-left">${item.aktiviti}</span>
+                    </div>
+                `).join("");
+            }
+        }
+
+        function toggleEditAturCara() {
+            isEditingAturCara = !isEditingAturCara;
+            const btn = document.getElementById("btnEditAturCara");
+            btn.innerHTML = isEditingAturCara
+                ? '<i class="fa-solid fa-check mr-1"></i> Simpan Atur Cara'
+                : '<i class="fa-solid fa-pen-to-square mr-1"></i> Edit Atur Cara';
+            renderAturCara();
+            if (!isEditingAturCara) {
+                localStorage.setItem("tithonia_aturcara_v1", JSON.stringify(aturCaraList));
+                showToast("Disimpan", "Jadual atur cara majlis telah dikemaskini.");
+            }
+        }
+
+        function addAturCara() {
+            aturCaraList.push({ masa: "02:00 PTG", aktiviti: "Aktiviti Baru" });
+            renderAturCara();
+        }
+
+        function removeAturCara(index) {
+            aturCaraList.splice(index, 1);
+            renderAturCara();
+        }
+
+        function renderVendors() {
+            const container = document.getElementById("vendorListContainer");
+            if (!container) return;
+
+            if (isEditingVendor) {
+                container.innerHTML = vendorList.map((v, idx) => `
+                    <div class="p-3 rounded-xl bg-gold-50/70 border border-gold-200 space-y-1.5">
+                        <div class="flex items-center justify-between gap-1">
+                            <input type="text" value="${v.peranan}" onchange="vendorList[${idx}].peranan = this.value" class="flex-1 text-[11px] font-bold px-2 py-1 rounded border border-gold-300 bg-white">
+                            <button type="button" onclick="removeVendor(${idx})" class="text-rose-600 hover:text-rose-800 px-1 cursor-pointer">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                        <input type="text" value="${v.nama}" onchange="vendorList[${idx}].nama = this.value" class="w-full text-xs font-semibold px-2 py-1 rounded border border-gold-300 bg-white">
+                    </div>
+                `).join("") + `
+                    <button type="button" onclick="addVendor()" class="col-span-full py-2 rounded-xl text-xs font-bold bg-gold-100 hover:bg-gold-200 text-gold-900 border border-gold-300 cursor-pointer">
+                        <i class="fa-solid fa-plus mr-1"></i> Tambah Vendor
+                    </button>
+                `;
+            } else {
+                container.innerHTML = vendorList.map(v => `
+                    <div class="flex items-center space-x-3 p-3 rounded-xl bg-gold-50/70 border border-gold-200/80">
+                        <div class="w-9 h-9 rounded-lg gold-gradient-bg text-white flex items-center justify-center shrink-0 shadow-xs">
+                            <i class="fa-solid ${v.ikon || 'fa-star'} text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-gold-700 truncate">${v.peranan}</p>
+                            <p class="text-xs sm:text-sm font-extrabold text-gray-900 truncate">${v.nama}</p>
+                        </div>
+                    </div>
+                `).join("");
+            }
+        }
+
+        function toggleEditVendor() {
+            isEditingVendor = !isEditingVendor;
+            const btn = document.getElementById("btnEditVendor");
+            btn.innerHTML = isEditingVendor
+                ? '<i class="fa-solid fa-check mr-1"></i> Simpan Vendor'
+                : '<i class="fa-solid fa-pen-to-square mr-1"></i> Edit Vendor';
+            renderVendors();
+            if (!isEditingVendor) {
+                localStorage.setItem("tithonia_vendors_v1", JSON.stringify(vendorList));
+                showToast("Disimpan", "Senarai vendor rasmi telah dikemaskini.");
+            }
+        }
+
+        function addVendor() {
+            vendorList.push({ peranan: "Kategori Vendor", nama: "Nama Syarikat Vendor", ikon: "fa-handshake" });
+            renderVendors();
+        }
+
+        function removeVendor(index) {
+            vendorList.splice(index, 1);
+            renderVendors();
+        }
+
+        // ==========================================
+        // PEMASA UNDUR (FLIP CALENDAR COUNTDOWN)
+        // ==========================================
+        let prevTimeValues = { days: null, hours: null, minutes: null, seconds: null };
+
+        function triggerFlip(cardId) {
+            const card = document.getElementById(cardId);
+            if (!card) return;
+            card.classList.remove("calendar-flip-active");
+            void card.offsetWidth;
+            card.classList.add("calendar-flip-active");
+        }
+
+        function updateCountdown() {
+            const targetTime = new Date(eventConfig.countdownISO).getTime();
+            const now = new Date().getTime();
+            const distance = Math.max(0, targetTime - now);
+
+            const days = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, "0");
+            const hours = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, "0");
+            const minutes = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, "0");
+            const seconds = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, "0");
+
+            if (prevTimeValues.days !== days) {
+                document.getElementById("cdDays").textContent = days;
+                if (prevTimeValues.days !== null) triggerFlip("cardDays");
+                prevTimeValues.days = days;
+            }
+            if (prevTimeValues.hours !== hours) {
+                document.getElementById("cdHours").textContent = hours;
+                if (prevTimeValues.hours !== null) triggerFlip("cardHours");
+                prevTimeValues.hours = hours;
+            }
+            if (prevTimeValues.minutes !== minutes) {
+                document.getElementById("cdMinutes").textContent = minutes;
+                if (prevTimeValues.minutes !== null) triggerFlip("cardMinutes");
+                prevTimeValues.minutes = minutes;
+            }
+            if (prevTimeValues.seconds !== seconds) {
+                document.getElementById("cdSeconds").textContent = seconds;
+                if (prevTimeValues.seconds !== null) triggerFlip("cardSeconds");
+                prevTimeValues.seconds = seconds;
+            }
+        }
+
+        // ==========================================
+        // PENGIRAAN KAPASITI & DATALIST
+        // ==========================================
+        function saveAndRefreshAll() {
+            localStorage.setItem("tithonia_rsvp_guests_v2", JSON.stringify(guestsData));
+            updateStatistics();
+            populateDatalist();
+            renderAdminTable();
+        }
+
+        function updateStatistics() {
+            const maxCap = Number(eventConfig.maxCapacity) || 700;
+            let hadirCount = 0;
+            let tidakHadirCount = 0;
+            let totalPax = 0;
+
+            guestsData.forEach(g => {
+                if (g.status === "Hadir") {
+                    hadirCount++;
+                    totalPax += Number(g.pax) || 0;
+                } else {
+                    tidakHadirCount++;
+                }
+            });
+
+            const remaining = Math.max(0, maxCap - totalPax);
+            const percentage = Math.min(100, Math.round((totalPax / maxCap) * 100));
+
+            document.getElementById("countHadir").textContent = hadirCount;
+            document.getElementById("countTidakHadir").textContent = tidakHadirCount;
+            document.getElementById("currentPax").textContent = totalPax;
+            document.getElementById("remainingPax").textContent = remaining;
+
+            document.getElementById("capacityBar").style.width = percentage + "%";
+            document.getElementById("percentLabel").textContent = percentage + "%";
+
+            const clampedLeft = Math.min(93, Math.max(7, percentage));
+            document.getElementById("brideGroomMarker").style.left = clampedLeft + "%";
+        }
+
+        function populateDatalist() {
+            const datalist = document.getElementById("guestNamesList");
+            datalist.innerHTML = guestsData.map(g => `<option value="${g.nama}">`).join("");
+        }
+
+        // ==========================================
+        // BORANG PENGESAHAN KEHADIRAN (RSVP)
+        // ==========================================
+        function handleStatusChange() {
+            const status = document.getElementById("statusKehadiran").value;
+            const paxWrapper = document.getElementById("paxWrapper");
+            const paxSelect = document.getElementById("jumlahPax");
+
+            if (status === "Tidak Hadir") {
+                paxWrapper.classList.add("opacity-40", "pointer-events-none");
+                paxSelect.disabled = true;
+            } else {
+                paxWrapper.classList.remove("opacity-40", "pointer-events-none");
+                paxSelect.disabled = false;
+            }
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            const nama = document.getElementById("namaInput").value.trim().toUpperCase();
+            const status = document.getElementById("statusKehadiran").value;
+            const pax = status === "Hadir" ? parseInt(document.getElementById("jumlahPax").value, 10) : 0;
+            const kategori = document.getElementById("kategoriTetamu").value;
+            const telefon = document.getElementById("noTelefon").value.trim();
+
+            if (!nama) {
+                showToast("Ralat Borang", "Sila masukkan nama penuh anda.", "error");
+                return;
+            }
+
+            let targetGuest;
+            const existingIndex = guestsData.findIndex(g => g.nama.toLowerCase() === nama.toLowerCase());
+            if (existingIndex !== -1) {
+                targetGuest = {
+                    ...guestsData[existingIndex],
+                    status,
+                    pax,
+                    kategori,
+                    telefon: telefon || guestsData[existingIndex].telefon
+                };
+                guestsData[existingIndex] = targetGuest;
+                showToast("Rekod Dikemaskini!", `Terima kasih ${nama}. Status pengesahan anda telah dikemaskini.`);
+            } else {
+                targetGuest = {
+                    id: Date.now(),
+                    nama,
+                    kategori,
+                    status,
+                    pax,
+                    telefon
+                };
+                guestsData.push(targetGuest);
+                showToast("Pengesahan Diterima!", `Terima kasih ${nama}. Kehadiran anda (${status}) telah direkodkan.`);
+            }
+
+            document.getElementById("rsvpForm").reset();
+            handleStatusChange();
+            saveAndRefreshAll();
+
+            await pushActionToGoogleSheet({ action: "save", guest: targetGuest });
+        }
+
+        // ==========================================
+        // MOD PAPARAN TELEFON PINTAR (VIEW PHONE)
+        // ==========================================
+        function toggleMobilePreview() {
+            const isMobile = document.body.classList.toggle("mobile-preview-mode");
+            const btnText = document.getElementById("mobilePreviewText");
+            const btnIcon = document.getElementById("mobilePreviewIcon");
+
+            if (isMobile) {
+                btnText.textContent = "View Desktop";
+                btnIcon.className = "fa-solid fa-desktop text-gold-600";
+            } else {
+                btnText.textContent = "View Phone";
+                btnIcon.className = "fa-solid fa-mobile-screen-button text-gold-600";
+            }
+        }
+
+        // ==========================================
+        // MOD ADMIN & CSV IMPORT / EXPORT
+        // ==========================================
+        function handleAdminButtonClick() {
+            if (isAdminUnlocked) {
+                isAdminUnlocked = false;
+                isEditingAturCara = false;
+                isEditingVendor = false;
+                document.getElementById("adminDashboardPanel").classList.add("hidden");
+                document.getElementById("btnEditAturCara").classList.add("hidden");
+                document.getElementById("btnEditVendor").classList.add("hidden");
+                document.getElementById("adminModeIcon").className = "fa-solid fa-lock text-gold-600";
+                document.getElementById("adminModeText").textContent = "Mod Admin";
+                renderAturCara();
+                renderVendors();
+                showToast("Mod Admin Dikunci", "Akses pentadbir telah ditutup.");
+            } else {
+                document.getElementById("adminPinInput").value = "";
+                document.getElementById("pinErrorMsg").classList.add("hidden");
+                document.getElementById("adminPinModal").classList.remove("hidden");
+                document.getElementById("adminPinModal").classList.add("flex");
+                setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+            }
+        }
+
+        function closePinModal() {
+            document.getElementById("adminPinModal").classList.add("hidden");
+            document.getElementById("adminPinModal").classList.remove("flex");
+        }
+
+        function verifyAdminPin() {
+            const pin = document.getElementById("adminPinInput").value.trim();
+            if (pin === String(eventConfig.adminPin)) {
+                isAdminUnlocked = true;
+                closePinModal();
+                document.getElementById("adminDashboardPanel").classList.remove("hidden");
+                document.getElementById("btnEditAturCara").classList.remove("hidden");
+                document.getElementById("btnEditVendor").classList.remove("hidden");
+                document.getElementById("adminModeIcon").className = "fa-solid fa-unlock text-emerald-600";
+                document.getElementById("adminModeText").textContent = "Kunci Admin";
+                renderAdminTable();
+                showToast("Mod Admin Dibuka", "Anda kini boleh mengurus senarai tetamu & tetapan majlis.");
+            } else {
+                document.getElementById("pinErrorMsg").classList.remove("hidden");
+            }
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById("adminGuestTableBody");
+            if (!tbody) return;
+            const keyword = (document.getElementById("adminSearchInput")?.value || "").toLowerCase();
+
+            const filtered = guestsData.filter(g =>
+                g.nama.toLowerCase().includes(keyword) ||
+                (g.kategori || "").toLowerCase().includes(keyword) ||
+                (g.telefon || "").toLowerCase().includes(keyword)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-8 text-center text-gray-400 text-xs font-medium">
+                            Tiada rekod tetamu dijumpai.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(g => {
+                const phoneDisplay = formatPhoneDisplay(g.telefon);
+                const waDigits = formatPhoneWaDigits(g.telefon);
+                const isHadir = g.status === "Hadir";
+
+                return `
+                <tr class="hover:bg-gold-50/50 transition-colors">
+                    <td class="py-3.5 px-4 font-extrabold text-gray-900 uppercase tracking-wide">
+                        ${g.nama}
+                    </td>
+                    <td class="py-3.5 px-3 text-center">
+                        ${isHadir
+                            ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white shadow-2xs">
+                                <i class="fa-solid fa-check"></i> HADIR
+                               </span>`
+                            : `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-600 text-white shadow-2xs">
+                                <i class="fa-solid fa-xmark"></i> TIDAK HADIR
+                               </span>`
+                        }
+                    </td>
+                    <td class="py-3.5 px-3 text-center font-extrabold text-gray-800">
+                        ${g.pax} Pax
+                    </td>
+                    <td class="py-3.5 px-3 text-center">
+                        ${phoneDisplay
+                            ? `<a href="https://wa.me/${waDigits}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-emerald-400 bg-emerald-50/60 hover:bg-emerald-100 text-emerald-700 font-bold text-xs transition-colors">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>${phoneDisplay}</span>
+                               </a>`
+                            : `<span class="text-xs text-gray-400 italic">Tiada No.</span>`
+                        }
+                    </td>
+                    <td class="py-3.5 px-3 text-center">
+                        <button type="button" onclick="openFollowUpPage(${g.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-100/90 hover:bg-gold-200 text-gold-900 border border-gold-300 font-bold text-xs shadow-2xs cursor-pointer">
+                            <i class="fa-solid fa-paper-plane text-gold-700"></i>
+                            <span>Follow Up</span>
+                        </button>
+                    </td>
+                    <td class="py-3.5 px-3 text-center">
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-amber-100/80 border border-amber-300 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">
+                            ${g.kategori || 'KAD DIGITAL'}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-center">
+                        <div class="inline-flex items-center gap-1.5">
+                            <button type="button" onclick="openEditGuestModal(${g.id})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-xs cursor-pointer">
+                                <i class="fa-solid fa-pen text-[10px]"></i>
+                                <span>Edit</span>
+                            </button>
+                            <button type="button" onclick="deleteGuest(${g.id})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-bold text-xs cursor-pointer">
+                                <i class="fa-solid fa-trash-can text-[10px]"></i>
+                                <span>Buang</span>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                `;
+            }).join("");
+        }
+
+        // ==========================================
+        // EDIT TETAMU MODAL
+        // ==========================================
+        function openEditGuestModal(id) {
+            const guest = guestsData.find(g => g.id === id);
+            if (!guest) return;
+
+            document.getElementById("editGuestId").value = guest.id;
+            document.getElementById("editGuestNama").value = guest.nama;
+            document.getElementById("editGuestStatus").value = guest.status;
+            document.getElementById("editGuestPax").value = guest.pax;
+            document.getElementById("editGuestTelefon").value = guest.telefon || "";
+            document.getElementById("editGuestMedium").value = guest.kategori || "KAD DIGITAL";
+
+            const modal = document.getElementById("editGuestModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeEditGuestModal() {
+            const modal = document.getElementById("editGuestModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        async function saveEditedGuest() {
+            const id = Number(document.getElementById("editGuestId").value);
+            const idx = guestsData.findIndex(g => g.id === id);
+            if (idx === -1) return;
+
+            const status = document.getElementById("editGuestStatus").value;
+            const paxVal = parseInt(document.getElementById("editGuestPax").value, 10) || 0;
+
+            const updatedGuest = {
+                ...guestsData[idx],
+                nama: document.getElementById("editGuestNama").value.trim().toUpperCase(),
+                status,
+                pax: status === "Hadir" ? paxVal : 0,
+                telefon: document.getElementById("editGuestTelefon").value.trim(),
+                kategori: document.getElementById("editGuestMedium").value
+            };
+
+            guestsData[idx] = updatedGuest;
+            closeEditGuestModal();
+            saveAndRefreshAll();
+            showToast("Rekod Dikemaskini", "Maklumat tetamu jemputan berjaya disimpan.");
+
+            await pushActionToGoogleSheet({ action: "save", guest: updatedGuest });
+        }
+
+        // ==========================================
+        // HALAMAN DRAF FOLLOW UP WHATSAPP
+        // ==========================================
+        function openFollowUpPage(id) {
+            const guest = guestsData.find(g => g.id === id);
+            if (!guest) return;
+            currentFollowUpGuest = guest;
+
+            document.getElementById("fuGuestName").textContent = guest.nama;
+            document.getElementById("fuGuestMeta").textContent = `Status Semasa: ${guest.status} (${guest.pax} Pax) • Medium: ${guest.kategori || 'KAD DIGITAL'}`;
+            document.getElementById("fuGuestPhone").value = formatPhoneDisplay(guest.telefon) || "+60";
+
+            applyFollowUpTemplate("pengesahan");
+            document.getElementById("followUpPageModal").classList.remove("hidden");
+        }
+
+        function closeFollowUpPage() {
+            document.getElementById("followUpPageModal").classList.add("hidden");
+            currentFollowUpGuest = null;
+        }
+
+        function applyFollowUpTemplate(type) {
+            if (!currentFollowUpGuest) return;
+            const nama = currentFollowUpGuest.nama;
+            const pax = currentFollowUpGuest.pax || 2;
+            const brand = eventConfig.brandName;
+            const title = eventConfig.eventTitle;
+            const dateStr = eventConfig.eventDateText;
+            const venueStr = eventConfig.eventVenueText;
+            let text = "";
+
+            if (type === "pengesahan") {
+                text = `Assalamualaikum & Salam Sejahtera *${nama}*,\n\nKami daripada pihak *${brand}* ingin membuat pengesahan akhir kehadiran tuan/puan ke *${title}* kami:\n\n📅 *Tarikh:* ${dateStr}\n📍 *Tempat:* ${venueStr}\n👥 *Rekod Semasa:* ${currentFollowUpGuest.status} (${pax} Pax)\n\nMohon maklumkan kepada kami sekiranya tuan/puan jadi hadir atau terdapat sebarang perubahan jumlah pax bagi memudahkan urusan penyediaan tempat duduk & jamuan.\n\nTerima kasih! ✨`;
+            } else if (type === "peringatan") {
+                text = `Assalamualaikum *${nama}*,\n\nHanya tinggal beberapa hari sahaja lagi menjelang *${title}* di *${venueStr}* pada *${dateStr}*.\n\nKami amat berbesar hati menantikan kehadiran tuan/puan (${pax} Pax) bagi memeriahkan lagi majlis kami. Jumpa di sana! 🌸`;
+            } else {
+                text = `Assalamualaikum & Salam Sejahtera *${nama}*,\n\nMerujuk kepada jemputan ke *${title}* di *${venueStr}* pada *${dateStr}*, kami ingin bertanya sekiranya tuan/puan berkelapangan untuk hadir?\n\nBoleh balas mesej ini dengan menyatakan *HADIR (jumlah pax)* atau *TIDAK HADIR* untuk rekod susunan meja kami. Terima kasih! 🙏`;
+            }
+
+            document.getElementById("fuMessageDraft").value = text;
+        }
+
+        function copyFollowUpDraft() {
+            const textarea = document.getElementById("fuMessageDraft");
+            textarea.select();
+            document.execCommand("copy");
+            showToast("Ayat Disalin", "Draf mesej Follow Up berjaya disalin ke papan keratan.");
+        }
+
+        async function sendFollowUpToWhatsApp() {
+            const rawPhone = document.getElementById("fuGuestPhone").value.trim();
+            const waDigits = formatPhoneWaDigits(rawPhone);
+            const message = document.getElementById("fuMessageDraft").value.trim();
+
+            if (!waDigits || waDigits.length < 10) {
+                showToast("Nombor Tidak Sah", "Sila masukkan nombor WhatsApp tetamu yang sah (contoh: +60138703384).", "error");
+                return;
+            }
+
+            if (currentFollowUpGuest) {
+                const idx = guestsData.findIndex(g => g.id === currentFollowUpGuest.id);
+                if (idx !== -1) {
+                    guestsData[idx].telefon = rawPhone;
+                    saveAndRefreshAll();
+                    await pushActionToGoogleSheet({ action: "save", guest: guestsData[idx] });
+                }
+            }
+
+            const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+            showToast("Membuka WhatsApp", `Mesej susulan untuk ${currentFollowUpGuest?.nama || 'tetamu'} sedia dihantar.`);
+        }
+
+        async function deleteGuest(id) {
+            const target = guestsData.find(g => g.id === id);
+            guestsData = guestsData.filter(g => g.id !== id);
+            saveAndRefreshAll();
+            showToast("Rekod Dipadam", `Rekod untuk ${target ? target.nama : 'tetamu'} telah dikeluarkan.`);
+
+            await pushActionToGoogleSheet({ action: "delete", id });
+        }
+
+        function handleCSVUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            Papa.parse(file, {
+                header: true,
+                skipEmptyLines: true,
+                complete: async function(results) {
+                    if (!results.data || results.data.length === 0) {
+                        showToast("Fail Kosong", "Tiada data tetamu dijumpai dalam fail CSV.", "error");
+                        return;
+                    }
+
+                    let importedCount = 0;
+                    for (let idx = 0; idx < results.data.length; idx++) {
+                        const row = results.data[idx];
+                        const nama = (row.Nama || row.NAMA || row.nama || row["Nama Tetamu"] || "").trim().toUpperCase();
+                        if (!nama) continue;
+
+                        const rawStatus = (row.Status || row.STATUS || row.status || "Hadir").trim();
+                        const status = rawStatus.toLowerCase().includes("tidak") ? "Tidak Hadir" : "Hadir";
+                        const pax = status === "Hadir" ? (parseInt(row.Pax || row.PAX || row.pax || "2", 10) || 2) : 0;
+                        const kategori = (row.Medium || row.Kategori || row.KATEGORI || "KAD DIGITAL").trim().toUpperCase();
+                        const telefon = String(row.Telefon || row.WhatsApp || row.telefon || row.NoTelefon || "").trim();
+
+                        let guestObj;
+                        const existingIdx = guestsData.findIndex(g => g.nama === nama);
+                        if (existingIdx !== -1) {
+                            guestObj = { ...guestsData[existingIdx], status, pax, kategori, telefon: telefon || guestsData[existingIdx].telefon };
+                            guestsData[existingIdx] = guestObj;
+                        } else {
+                            guestObj = {
+                                id: Date.now() + idx,
+                                nama,
+                                kategori,
+                                status,
+                                pax,
+                                telefon
+                            };
+                            guestsData.push(guestObj);
+                        }
+                        importedCount++;
+                        await pushActionToGoogleSheet({ action: "save", guest: guestObj });
+                    }
+
+                    saveAndRefreshAll();
+                    event.target.value = "";
+                    showToast("Import CSV Berjaya", `${importedCount} rekod tetamu telah berjaya dimuat naik.`);
+                },
+                error: function() {
+                    showToast("Ralat CSV", "Gagal membaca fail CSV yang dimuat naik.", "error");
+                }
+            });
+        }
+
+        function exportGuestsCSV() {
+            const csvRows = [
+                ["Nama Tetamu", "Status", "Pax", "WhatsApp (+60)", "Medium"]
+            ];
+
+            guestsData.forEach(g => {
+                csvRows.push([
+                    `"${g.nama.replace(/"/g, '""')}"`,
+                    `"${g.status}"`,
+                    g.pax,
+                    `"${formatPhoneDisplay(g.telefon)}"`,
+                    `"${g.kategori || 'KAD DIGITAL'}"`
+                ]);
+            });
+
+            const csvContent = "data:text/csv;charset=utf-8," + csvRows.map(e => e.join(",")).join("\n");
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Senarai_Tetamu_${eventConfig.brandName.replace(/\s+/g, "_")}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast("Eksport Berjaya", "Senarai tetamu telah dimuat turun sebagai fail CSV.");
+        }
+
+        function resetDemoData() {
+            guestsData = [...defaultGuests];
+            saveAndRefreshAll();
+            showToast("Data Ditetapkan Semula", "Senarai tetamu asal telah dipulihkan.");
+        }
+
+        // ==========================================
+        // INISIALISASI HALAMAN
+        // ==========================================
+        document.getElementById("adminPinInput")?.addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                verifyAdminPin();
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            applyEventConfigToUI();
+            renderAturCara();
+            renderVendors();
+            saveAndRefreshAll();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            if (eventConfig.googleScriptUrl) {
+                syncFromGoogleSheet(false);
+            }
+        });
+    </script>
+</body>
+</html>
