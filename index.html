@@ -363,6 +363,8 @@
             eventVenueText: "Tithonia Event",
             countdownISO: "2027-01-23T11:00:00+08:00",
             maxCapacity: 700,
+            // Had pax setiap jemputan untuk semua tetamu (0 = tiada had)
+            maxPaxPerGuest: 0,
             adminPin: "2027",
             // Tampal URL Google Apps Script Web App (/exec) di sini jika ingin sambung terus
             googleScriptUrl: ""
@@ -439,7 +441,7 @@
                     </div>
                     <div>
                         <label class="block font-bold uppercase text-gray-700 mb-1">Pax</label>
-                        <input type="number" id="editGuestPax" min="0" max="20" class="w-full px-3 py-2.5 rounded-xl border border-gold-300 bg-gray-50 font-semibold text-gray-800">
+                        <input type="number" id="editGuestPax" min="0" class="w-full px-3 py-2.5 rounded-xl border border-gold-300 bg-gray-50 font-semibold text-gray-800">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
@@ -855,18 +857,7 @@
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gold-600">
                                     <i class="fa-solid fa-users"></i>
                                 </span>
-                                <select id="jumlahPax" required class="w-full pl-10 pr-4 py-3.5 bg-gray-50/50 border border-gold-300 text-gray-800 text-sm rounded-xl focus:ring-2 focus:ring-gold-400 focus:border-gold-500 block shadow-sm font-semibold">
-                                    <option value="1">1 Pax (Seorang)</option>
-                                    <option value="2">2 Pax (Pasangan)</option>
-                                    <option value="3">3 Pax (Keluarga)</option>
-                                    <option value="4">4 Pax (Keluarga)</option>
-                                    <option value="5">5 Pax (Keluarga)</option>
-                                    <option value="6">6 Pax</option>
-                                    <option value="7">7 Pax</option>
-                                    <option value="8">8 Pax</option>
-                                    <option value="9">9 Pax</option>
-                                    <option value="10">10 Pax (1 Meja Penuh)</option>
-                                </select>
+                                <input type="number" id="jumlahPax" required min="1" step="1" value="1" inputmode="numeric" placeholder="Taip jumlah pax" class="w-full pl-10 pr-4 py-3.5 bg-gray-50/50 border border-gold-300 text-gray-800 text-sm rounded-xl focus:ring-2 focus:ring-gold-400 focus:border-gold-500 block shadow-sm font-semibold">
                             </div>
                         </div>
                     </div>
@@ -959,6 +950,10 @@
                             <div>
                                 <label class="block font-bold uppercase text-gray-700 mb-1">Sasaran Kapasiti (Pax)</label>
                                 <input type="number" id="cfgMaxCapacity" min="10" max="10000" class="w-full px-3 py-2 rounded-xl border border-gold-300 bg-gray-50 font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold uppercase text-gray-700 mb-1">Had Pax Setiap Jemputan (0 = Tiada Had)</label>
+                                <input type="number" id="cfgMaxPaxPerGuest" min="0" step="1" class="w-full px-3 py-2 rounded-xl border border-gold-300 bg-gray-50 font-semibold">
                             </div>
                             <div>
                                 <label class="block font-bold uppercase text-gray-700 mb-1">Kata Laluan PIN Admin</label>
@@ -1055,7 +1050,7 @@
         // ==========================================
         // STATE & KONFIGURASI DINAMIK
         // ==========================================
-        let eventConfig = JSON.parse(localStorage.getItem("tithonia_event_config_v1")) || { ...DEFAULT_EVENT_CONFIG };
+        let eventConfig = { ...DEFAULT_EVENT_CONFIG, ...JSON.parse(localStorage.getItem("tithonia_event_config_v1")) };
         let isAdminUnlocked = false;
         let isEditingAturCara = false;
         let isEditingVendor = false;
@@ -1141,6 +1136,11 @@
             document.getElementById("cfgEventVenueText").value = eventConfig.eventVenueText;
             document.getElementById("cfgMaxCapacity").value = eventConfig.maxCapacity;
             document.getElementById("cfgAdminPin").value = eventConfig.adminPin;
+            const hadPax = eventConfig.maxPaxPerGuest || 0;
+            document.getElementById("cfgMaxPaxPerGuest").value = hadPax;
+            const paxInput = document.getElementById("jumlahPax");
+            if (hadPax) paxInput.max = hadPax; else paxInput.removeAttribute("max");
+            paxInput.placeholder = hadPax ? `Maksimum ${hadPax} pax` : "Taip jumlah pax";
             document.getElementById("cfgGoogleScriptUrl").value = eventConfig.googleScriptUrl || "";
 
             if (eventConfig.countdownISO) {
@@ -1168,6 +1168,7 @@
                 eventVenueText: document.getElementById("cfgEventVenueText").value.trim(),
                 countdownISO: pickerVal ? `${pickerVal}:00+08:00` : eventConfig.countdownISO,
                 maxCapacity: parseInt(document.getElementById("cfgMaxCapacity").value, 10) || 700,
+                maxPaxPerGuest: Math.max(0, parseInt(document.getElementById("cfgMaxPaxPerGuest").value, 10) || 0),
                 adminPin: document.getElementById("cfgAdminPin").value.trim() || "2027",
                 googleScriptUrl: document.getElementById("cfgGoogleScriptUrl").value.trim()
             };
@@ -1537,7 +1538,7 @@
 
             document.getElementById("statusKehadiran").value = matched.status || "Hadir";
             handleStatusChange();
-            if (matched.status === "Hadir" && matched.pax >= 1 && matched.pax <= 10) {
+            if (matched.status === "Hadir" && matched.pax >= 1) {
                 document.getElementById("jumlahPax").value = String(matched.pax);
             }
             if (matched.kategori) {
